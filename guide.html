@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МДК 02.02 — подготовка к экзамену</title>
+<style>
+  :root { --acc:#b03a2e; --acc2:#d35400; --ok:#1e8449; --bad:#b03a2e; --bg:#fbfaf8; --card:#fff; --line:#e3ded8; --muted:#6b6560; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:#222; background:var(--bg); }
+  main { max-width: 1000px; margin: 0 auto; padding: 0 16px 80px; }
+  nav { position: sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+  nav div { max-width:1000px; margin:0 auto; padding:8px 16px; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; }
+  nav a { color:var(--acc); text-decoration:none; font-weight:600; }
+  h1 { font-size: 28px; margin: 28px 0 4px; }
+  h2 { font-size: 23px; margin: 44px 0 10px; padding-bottom:6px; border-bottom: 3px solid var(--acc); }
+  h3 { font-size: 19px; margin: 26px 0 8px; color: var(--acc); }
+  h4 { font-size: 16px; margin: 16px 0 6px; }
+  p { margin: 8px 0; }
+  .sub { color: var(--muted); margin-top:0; }
+  .box { background: var(--card); border:1px solid var(--line); border-radius:10px; padding: 12px 16px; margin: 12px 0; }
+  .key { background:#fff6e5; border-left: 5px solid var(--acc2); }
+  .mem { background:#eef7f0; border-left: 5px solid var(--ok); }
+  .warn { background:#fdecea; border-left: 5px solid var(--bad); }
+  .f { font-family: Consolas, "Courier New", monospace; background:#fff; border:1px dashed var(--acc2); border-radius:6px; padding:2px 6px; white-space:nowrap; }
+  table { border-collapse: collapse; width:100%; margin: 8px 0; background:#fff; font-size: 15px; }
+  th, td { border:1px solid var(--line); padding: 5px 8px; text-align:left; vertical-align: top; }
+  th { background:#f4efe9; }
+  td.n, th.n { text-align:center; white-space:nowrap; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two > * { min-width: 0; }
+  @media (max-width: 760px) {
+    .two { grid-template-columns: 1fr; }
+    .f { white-space: normal; }
+    table { display: block; overflow-x: auto; }
+    main { padding: 0 10px 60px; }
+    body { font-size: 15px; }
+  }
+  details { background:#fff; border:1px solid var(--line); border-radius:10px; margin: 10px 0; }
+  details > summary { cursor:pointer; padding: 10px 14px; font-weight:700; font-size:17px; list-style: none; }
+  details > summary::-webkit-details-marker { display:none; }
+  details > summary::before { content: "▸ "; color: var(--acc); }
+  details[open] > summary::before { content: "▾ "; }
+  details > .in { padding: 0 14px 12px; }
+  .stars { color: var(--acc2); letter-spacing: 1px; font-weight: 400; white-space:nowrap; }
+  pre.code { background:#1f1f24; color:#e8e6e3; border-radius:8px; padding: 10px 12px 10px 0; overflow-x:auto; font: 13.5px/1.45 Consolas, "Courier New", monospace; counter-reset: ln; margin: 8px 0; }
+  pre.code .l { display:block; padding-left: 3.4em; position:relative; white-space: pre; }
+  pre.code .l::before { counter-increment: ln; content: counter(ln); position:absolute; left:0; width:2.6em; text-align:right; color:#77736d; user-select:none; }
+  .easy { color: var(--ok); font-weight:700; }
+  .hard { color: var(--bad); font-weight:700; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:#f4efe9; color:#6b4f3a; margin-right:6px; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .qa dt { font-weight:700; margin-top: 10px; }
+  .qa dd { margin: 2px 0 0 0; }
+  a { color: var(--acc); }
+</style>
+</head>
+<body>
+<nav><div>
+  <a href="#how">Как устроен экзамен</a>
+  <a href="#formulas">Формулы</a>
+  <a href="#variants">Варианты 1–26</a>
+  <a href="#task1">Задание 1</a>
+  <a href="#task2">Задание 2</a>
+  <a href="#task3">Задание 3</a>
+  <a href="#qa">Вопросы</a>
+  <a href="#lect">Конспект лекций</a>
+</div></nav>
+<main>
+
+<h1>МДК 02.02 — подготовка к экзамену</h1>
+<p class="sub">Метрики и анализ программного кода · все 26 вариантов решены · проверено по практическим и лекциям</p>
+
+<h2 id="how">Как устроен экзамен (главное за 30 секунд)</h2>
+<div class="box key">
+  <ul>
+    <li><b>26 вариантов, в каждом 3 практических задания по 30 минут</b> (1 ч 30 мин всего). Теоретических вопросов в билетах нет: «главный вопрос» каждого задания — это теория, на которой оно стоит. Её могут спросить, когда сдаёшь работу (критерий «может пояснить любой этап»).</li>
+    <li><b>Задание 1</b> — Холстед или метрики стилистики (одна из 3 задач).</li>
+    <li><b>Задание 2</b> — метрика Чепина для задачи на двумерный массив (одна из 13 задач).</li>
+    <li><b>Задание 3</b> — замер времени работы алгоритма на C++ через <code>&lt;chrono&gt;</code> (одна из 12 задач).</li>
+    <li>Всего уникальных задач <b>28</b> (3 + 13 + 12), варианты просто их комбинируют. Выучил 28 решений — готов к любому билету.</li>
+    <li>Оценка = среднее за 3 задания. На «5» нужно: всё сделано, есть таблица, есть <b>вывод</b>, и ты можешь объяснить каждый шаг. <b>Не забывай писать вывод!</b></li>
+  </ul>
+</div>
+<div class="box mem">
+  <b>Как читать этот файл.</b> В <a href="#variants">таблице вариантов</a> для каждого билета отмечено <span class="easy">самое лёгкое</span> и <span class="hard">самое сложное</span> задание. Звёзды <span class="stars">★★★☆☆</span> показывают сложность. В каждом задании есть готовый код, таблица и вывод. Код можно переписать один в один, он короткий специально.
+</div>
+
+<h2 id="formulas">Шпаргалка формул (выучить наизусть)</h2>
+<div class="two">
+<div class="box key">
+<h4>1. Метрика Холстеда</h4>
+<p>n1 — число <b>уникальных операторов</b> (словарь операторов)<br>
+n2 — число <b>уникальных операндов</b> (словарь операндов)<br>
+N1 — <b>всего</b> операторов, N2 — <b>всего</b> операндов</p>
+<p><span class="f">n = n1 + n2</span> — словарь<br>
+<span class="f">N = N1 + N2</span> — длина<br>
+<span class="f">V = N · log₂n</span> — объём (бит)<br>
+<span class="f">D = (n1/2) · (N2/n2)</span> — сложность (трудность)<br>
+<span class="f">E = D · V</span> — усилия (в билете обозначено H)</p>
+<p><b>Как считать log₂:</b> <span class="f">log₂x = ln x / ln 2 = lg x / 0,301</span>. Полезно помнить: log₂32 = 5, log₂64 = 6, log₂16 = 4, log₂8 = 3.</p>
+</div>
+<div class="box key">
+<h4>2. Метрики стилистики (продолжение Холстеда)</h4>
+<p><span class="f">F = Nком / Nстр</span> — уровень комментированности, норма <b>F ≥ 0,1</b> (1 комментарий на 10 строк). Код делят на <b>равные части</b> и считают F для каждой, потому что комментарии распределены неравномерно.</p>
+<p><span class="f">N' = n1·log₂n1 + n2·log₂n2</span> — теоретическая длина. Если |N − N'| больше 10 %, это стилистические несовершенства.<br>
+<span class="f">V' = N'·log₂n</span> — теоретический объём<br>
+<span class="f">L = V'/V</span> — уровень качества программирования (идеал = 1)<br>
+<span class="f">L' = 2·n2 / (n1·N2)</span> — уровень программы только по реальным параметрам<br>
+<span class="f">I = L'·V</span> — интеллектуальное содержание (информативность)</p>
+</div>
+<div class="box key">
+<h4>3. Метрика Чепина</h4>
+<p><span class="f">Q = P + 2·M + 3·C + 0,5·T</span></p>
+<ul>
+<li><b>P</b> (вес 1) — вводимые: исходные данные (то, что читаем через <code>cin</code>, и массив, заполненный вводом).</li>
+<li><b>M</b> (вес 2) — модифицируемые: создаются и меняются внутри (счётчики циклов i, j, результаты, накопители, новые массивы).</li>
+<li><b>C</b> (вес 3, самый тяжёлый) — управляющие: флаги и переменные, от которых зависит ход программы (у преподавателя это <code>p</code> и <code>клавиша</code>).</li>
+<li><b>T</b> (вес 0,5) — паразитные: объявлены, но не используются.</li>
+</ul>
+<p>Одна переменная может попасть сразу в две группы (например, массив, который ввели и потом изменили, — это и P, и M).</p>
+</div>
+<div class="box key">
+<h4>4. Замер времени на C++</h4>
+<pre class="code"><span class="l">#include &lt;chrono&gt;</span><span class="l">using namespace chrono;</span><span class="l">auto start = high_resolution_clock::now();</span><span class="l">// ... алгоритм ...</span><span class="l">auto end = high_resolution_clock::now();</span><span class="l">long long t = duration_cast&lt;microseconds&gt;(end - start).count();</span></pre>
+<ul>
+<li>Не меньше <b>5 замеров</b> на каждый размер, потом <b>среднее</b> = сумма / 5.</li>
+<li>Если выходит 0 мкс, бери <code>nanoseconds</code> или повтори алгоритм в цикле много раз и подели.</li>
+<li>Сложность: O(n) — время растёт как n; O(n²) — при n×10 время ×100; O(log n) — почти не растёт.</li>
+</ul>
+</div>
+</div>
+
+<h3>Правила подсчёта для Холстеда (как у преподавателя в Пр 1)</h3>
+<div class="box">
+<ul>
+<li><b>Операторы:</b> знаки операций (<code>= + - * / % ++ &lt; == != &amp;&amp; &lt;&lt; &gt;&gt; +=</code>), разделители (<code>; ,</code>), <b>каждая скобка отдельно</b> (<code>( ) { } [ ]</code>, у преподавателя «(» и «)» — разные строки таблицы), ключевые слова (<code>int for if return double char</code>), имена функций (<code>main</code>, свои функции, <code>cin</code>, <code>cout</code>, <code>setlocale</code>).</li>
+<li><b>Операнды:</b> имена переменных и константы (числа, символы <code>'+'</code>, строки <code>"..."</code>).</li>
+<li><code>#include</code> и <code>using namespace std;</code> не считаем, комментарии не считаем.</li>
+<li>Если тебя спросят «почему так» — ответ: «по определению Холстеда n1 включает знаки операций, символы-разделители и имена процедур, а операнды — это переменные и константы».</li>
+</ul>
+</div>
+
+<h2 id="variants">Все 26 вариантов: что в билете, что легче, что сложнее</h2>
+<p>Нажми на название задания — откроется его решение. Звёзды показывают сложность от 1 до 5.</p>
+<table><tr><th class="n">Вар.</th><th>Задание 1</th><th>Задание 2</th><th>Задание 3</th><th><span class="easy">Легче всего</span></th><th><span class="hard">Сложнее всего</span></th></tr><tr><td class="n"><b>1</b></td><td><a href="#t1-1" class="hard">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-1" class="easy">Чепин: индексы максимума</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-1">C++: пузырёк</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">Чепин: индексы максимума</td><td class="hard">Холстед: подсчёт членов последовательности</td></tr><tr><td class="n"><b>2</b></td><td><a href="#t1-2" class="hard">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-2" class="easy">Чепин: звёздочка в матрице</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-2">C++: пузырёк vs выбор</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: звёздочка в матрице</td><td class="hard">Холстед: сумма главной диагонали матрицы</td></tr><tr><td class="n"><b>3</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-3" class="easy">Чепин: диагональная матрица</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-3">C++: линейный поиск</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">Чепин: диагональная матрица</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>4</b></td><td><a href="#t1-1" class="hard">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-4" class="easy">Чепин: перестановка столбцов</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-4">C++: линейный vs бинарный</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: перестановка столбцов</td><td class="hard">Холстед: подсчёт членов последовательности</td></tr><tr><td class="n"><b>5</b></td><td><a href="#t1-2" class="hard">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-5" class="easy">Чепин: симметрия матрицы</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-5">C++: факториал</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">Чепин: симметрия матрицы</td><td class="hard">Холстед: сумма главной диагонали матрицы</td></tr><tr><td class="n"><b>6</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-6" class="easy">Чепин: k-я диагональ</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-6">C++: Фибоначчи</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: k-я диагональ</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>7</b></td><td><a href="#t1-1" class="hard">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-7" class="easy">Чепин: транспонирование</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-7">C++: поиск максимума</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">Чепин: транспонирование</td><td class="hard">Холстед: подсчёт членов последовательности</td></tr><tr><td class="n"><b>8</b></td><td><a href="#t1-2" class="hard">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-8">Чепин: кинотеатр</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t3-8" class="easy">C++: сумма цикл/рекурсия</a><br><span class="stars">★★★☆☆</span></td><td class="easy">C++: сумма цикл/рекурсия</td><td class="hard">Холстед: сумма главной диагонали матрицы</td></tr><tr><td class="n"><b>9</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-9" class="easy">Чепин: поворот на 90°</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-9">C++: сложение/умножение матриц</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: поворот на 90°</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>10</b></td><td><a href="#t1-1">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-10" class="easy">Чепин: змейка</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-10" class="hard">C++: сортировка вставками</a><br><span class="stars">★★★★☆</span></td><td class="easy">Чепин: змейка</td><td class="hard">C++: сортировка вставками</td></tr><tr><td class="n"><b>11</b></td><td><a href="#t1-2" class="easy">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-11" class="hard">Чепин: заполнение диагоналями</a><br><span class="stars">★★★★☆</span></td><td><a href="#t3-11">C++: min и max</a><br><span class="stars">★★★★☆</span></td><td class="easy">Холстед: сумма главной диагонали матрицы</td><td class="hard">Чепин: заполнение диагоналями</td></tr><tr><td class="n"><b>12</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-12" class="easy">Чепин: шахматный порядок</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-12">C++: vector vs list</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: шахматный порядок</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>13</b></td><td><a href="#t1-1">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-13" class="hard">Чепин: спираль</a><br><span class="stars">★★★★★</span></td><td><a href="#t3-1" class="easy">C++: пузырёк</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">C++: пузырёк</td><td class="hard">Чепин: спираль</td></tr><tr><td class="n"><b>14</b></td><td><a href="#t1-2" class="hard">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-1" class="easy">Чепин: индексы максимума</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-2">C++: пузырёк vs выбор</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: индексы максимума</td><td class="hard">Холстед: сумма главной диагонали матрицы</td></tr><tr><td class="n"><b>15</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-2" class="easy">Чепин: звёздочка в матрице</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-3">C++: линейный поиск</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">Чепин: звёздочка в матрице</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>16</b></td><td><a href="#t1-1" class="hard">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-3" class="easy">Чепин: диагональная матрица</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-4">C++: линейный vs бинарный</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: диагональная матрица</td><td class="hard">Холстед: подсчёт членов последовательности</td></tr><tr><td class="n"><b>17</b></td><td><a href="#t1-2" class="hard">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-4" class="easy">Чепин: перестановка столбцов</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-5">C++: факториал</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">Чепин: перестановка столбцов</td><td class="hard">Холстед: сумма главной диагонали матрицы</td></tr><tr><td class="n"><b>18</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-5" class="easy">Чепин: симметрия матрицы</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-6">C++: Фибоначчи</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: симметрия матрицы</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>19</b></td><td><a href="#t1-1" class="hard">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-6">Чепин: k-я диагональ</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-7" class="easy">C++: поиск максимума</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">C++: поиск максимума</td><td class="hard">Холстед: подсчёт членов последовательности</td></tr><tr><td class="n"><b>20</b></td><td><a href="#t1-2" class="hard">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-7" class="easy">Чепин: транспонирование</a><br><span class="stars">★☆☆☆☆</span></td><td><a href="#t3-8">C++: сумма цикл/рекурсия</a><br><span class="stars">★★★☆☆</span></td><td class="easy">Чепин: транспонирование</td><td class="hard">Холстед: сумма главной диагонали матрицы</td></tr><tr><td class="n"><b>21</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-8">Чепин: кинотеатр</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t3-9" class="easy">C++: сложение/умножение матриц</a><br><span class="stars">★★★☆☆</span></td><td class="easy">C++: сложение/умножение матриц</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>22</b></td><td><a href="#t1-1">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-9" class="easy">Чепин: поворот на 90°</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-10" class="hard">C++: сортировка вставками</a><br><span class="stars">★★★★☆</span></td><td class="easy">Чепин: поворот на 90°</td><td class="hard">C++: сортировка вставками</td></tr><tr><td class="n"><b>23</b></td><td><a href="#t1-2">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-10" class="easy">Чепин: змейка</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-11" class="hard">C++: min и max</a><br><span class="stars">★★★★☆</span></td><td class="easy">Чепин: змейка</td><td class="hard">C++: min и max</td></tr><tr><td class="n"><b>24</b></td><td><a href="#t1-3" class="hard">Метрики стилистики: калькулятор</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-11">Чепин: заполнение диагоналями</a><br><span class="stars">★★★★☆</span></td><td><a href="#t3-12" class="easy">C++: vector vs list</a><br><span class="stars">★★★☆☆</span></td><td class="easy">C++: vector vs list</td><td class="hard">Метрики стилистики: калькулятор</td></tr><tr><td class="n"><b>25</b></td><td><a href="#t1-1" class="hard">Холстед: подсчёт членов последовательности</a><br><span class="stars">★★★☆☆</span></td><td><a href="#t2-12">Чепин: шахматный порядок</a><br><span class="stars">★★☆☆☆</span></td><td><a href="#t3-1" class="easy">C++: пузырёк</a><br><span class="stars">★★☆☆☆</span></td><td class="easy">C++: пузырёк</td><td class="hard">Холстед: подсчёт членов последовательности</td></tr><tr><td class="n"><b>26</b></td><td><a href="#t1-2">Холстед: сумма главной диагонали матрицы</a><br><span class="stars">★★★★☆</span></td><td><a href="#t2-13" class="hard">Чепин: спираль</a><br><span class="stars">★★★★★</span></td><td><a href="#t3-2" class="easy">C++: пузырёк vs выбор</a><br><span class="stars">★★★☆☆</span></td><td class="easy">C++: пузырёк vs выбор</td><td class="hard">Чепин: спираль</td></tr></table>
+<div class="box mem"><b>Общая закономерность:</b> в большинстве билетов <span class="easy">легче всего — Чепин</span> (короткий код и простая классификация переменных), а <span class="hard">сложнее всего — задание 1</span> (Холстед или стилистика: долго считать операторы и операнды). Исключения: самое сложное — <b>спираль</b> (варианты 13, 26), <b>диагонали</b> (11), <b>вставки</b> (10, 22) и <b>min/max</b> (23). Совет: в билете начинай с самого лёгкого задания.</div>
+
+<h2 id="task1">Задание 1 — Холстед и метрики стилистики (3 задачи)</h2>
+<div class="box">Порядок работы: <b>1)</b> написать короткую рабочую программу; <b>2)</b> выписать все операторы и операнды с количеством, получится таблица; <b>3)</b> посчитать n1, n2, N1, N2, затем по формулам; <b>4)</b> написать вывод. Чем короче программа, тем быстрее считать и меньше ошибок, поэтому код ниже минимальный.</div>
+
+<details id="t1-1"><summary>1.1 Холстед. «Подсчёт членов последовательности» <span class="stars">★★★☆☆</span> <span class="tag">варианты 1, 4, 7, 10, 13, 16, 19, 22, 25</span></summary><div class="in">
+<p><b>Условие:</b> даны n, a₁…aₙ. Посчитать: а) нечётные; б) кратные 3 и не кратные 5. Затем метрики Холстеда, таблица, вывод.</p>
+<p><b>Идея:</b> читаем числа по одному в цикле. Нечётное: <code>a % 2 != 0</code>. Кратно 3 и не кратно 5: <code>a % 3 == 0 &amp;&amp; a % 5 != 0</code>.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, a, odd = 0, k = 0;</span><span class="l">    cin &gt;&gt; n;</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        cin &gt;&gt; a;</span><span class="l">        if (a % 2 != 0)</span><span class="l">            odd++;</span><span class="l">        if (a % 3 == 0 &amp;&amp; a % 5 != 0)</span><span class="l">            k++;</span><span class="l">    }</span><span class="l">    cout &lt;&lt; odd &lt;&lt; " " &lt;&lt; k;</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<h4>Таблица операторов и операндов</h4>
+<div class="two">
+<table><tr><th>Оператор</th><th class="n">Кол-во</th><th>Оператор</th><th class="n">Кол-во</th></tr>
+<tr><td>int</td><td class="n">3</td><td>%</td><td class="n">3</td></tr>
+<tr><td>main</td><td class="n">1</td><td>!=</td><td class="n">2</td></tr>
+<tr><td>(</td><td class="n">4</td><td>==</td><td class="n">1</td></tr>
+<tr><td>)</td><td class="n">4</td><td>&amp;&amp;</td><td class="n">1</td></tr>
+<tr><td>{</td><td class="n">2</td><td>&lt;</td><td class="n">1</td></tr>
+<tr><td>}</td><td class="n">2</td><td>++</td><td class="n">3</td></tr>
+<tr><td>,</td><td class="n">3</td><td>for</td><td class="n">1</td></tr>
+<tr><td>=</td><td class="n">3</td><td>if</td><td class="n">2</td></tr>
+<tr><td>;</td><td class="n">9</td><td>cout</td><td class="n">1</td></tr>
+<tr><td>cin</td><td class="n">2</td><td>&lt;&lt;</td><td class="n">3</td></tr>
+<tr><td>&gt;&gt;</td><td class="n">2</td><td>return</td><td class="n">1</td></tr>
+<tr><th colspan="4">n1 = 22 уникальных, N1 = 54 всего</th></tr></table>
+<table><tr><th>Операнд</th><th class="n">Кол-во</th></tr>
+<tr><td>n</td><td class="n">3</td></tr>
+<tr><td>a</td><td class="n">5</td></tr>
+<tr><td>odd</td><td class="n">3</td></tr>
+<tr><td>k</td><td class="n">3</td></tr>
+<tr><td>i</td><td class="n">3</td></tr>
+<tr><td>0</td><td class="n">7</td></tr>
+<tr><td>2</td><td class="n">1</td></tr>
+<tr><td>3</td><td class="n">1</td></tr>
+<tr><td>5</td><td class="n">1</td></tr>
+<tr><td>" "</td><td class="n">1</td></tr>
+<tr><th colspan="2">n2 = 10 уникальных, N2 = 28 всего</th></tr></table>
+</div>
+<h4>Расчёт</h4>
+<table><tr><th>Показатель</th><th>Формула</th><th>Значение</th></tr>
+<tr><td>Словарь n</td><td>n1 + n2 = 22 + 10</td><td><b>32</b></td></tr>
+<tr><td>Длина N</td><td>N1 + N2 = 54 + 28</td><td><b>82</b></td></tr>
+<tr><td>Объём V</td><td>N·log₂n = 82 · log₂32 = 82 · 5</td><td><b>410 бит</b></td></tr>
+<tr><td>Сложность D</td><td>(n1/2)·(N2/n2) = 11 · 2,8</td><td><b>30,8</b></td></tr>
+<tr><td>Усилия E (H)</td><td>D·V = 30,8 · 410</td><td><b>12 628</b></td></tr></table>
+<div class="box mem"><b>Вывод:</b> программа маленькая: словарь 32 элемента, длина 82, объём 410 бит. Сложность D ≈ 31 невысокая: каждый операнд в среднем используется 2,8 раза, а уникальных операторов всего 22. Усилия E ≈ 12,6 тыс. элементарных решений — это небольшие затраты. Программа простая для написания и понимания, потому что использует только элементарные конструкции: последовательность, ветвление и цикл.</div>
+<p class="sub">Удобная деталь: n = 32, а log₂32 = 5 ровно, поэтому V считается в уме.</p>
+</div></details>
+
+<details id="t1-2"><summary>1.2 Холстед. «Обработка матрицы» (сумма главной диагонали) <span class="stars">★★★★☆</span> <span class="tag">варианты 2, 5, 8, 11, 14, 17, 20, 23, 26</span></summary><div class="in">
+<p><b>Условие:</b> целочисленная матрица N×M, найти сумму элементов главной диагонали, затем метрики Холстеда, таблица, вывод.</p>
+<p><b>Идея:</b> на главной диагонали индексы равны: <code>a[i][i]</code>. Матрица может быть не квадратной, поэтому идём, пока <code>i &lt; n &amp;&amp; i &lt; m</code>.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m, s = 0;</span><span class="l">    int a[100][100];</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    for (int i = 0; i &lt; n &amp;&amp; i &lt; m; i++)</span><span class="l">        s += a[i][i];</span><span class="l">    cout &lt;&lt; s;</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<h4>Таблица операторов и операндов</h4>
+<div class="two">
+<table><tr><th>Оператор</th><th class="n">Кол-во</th><th>Оператор</th><th class="n">Кол-во</th></tr>
+<tr><td>int</td><td class="n">6</td><td>cin</td><td class="n">2</td></tr>
+<tr><td>main</td><td class="n">1</td><td>&gt;&gt;</td><td class="n">3</td></tr>
+<tr><td>(</td><td class="n">4</td><td>for</td><td class="n">3</td></tr>
+<tr><td>)</td><td class="n">4</td><td>&lt;</td><td class="n">4</td></tr>
+<tr><td>{</td><td class="n">1</td><td>++</td><td class="n">3</td></tr>
+<tr><td>}</td><td class="n">1</td><td>&amp;&amp;</td><td class="n">1</td></tr>
+<tr><td>,</td><td class="n">2</td><td>+=</td><td class="n">1</td></tr>
+<tr><td>=</td><td class="n">4</td><td>cout</td><td class="n">1</td></tr>
+<tr><td>;</td><td class="n">13</td><td>&lt;&lt;</td><td class="n">1</td></tr>
+<tr><td>[</td><td class="n">6</td><td>return</td><td class="n">1</td></tr>
+<tr><td>]</td><td class="n">6</td><td></td><td></td></tr>
+<tr><th colspan="4">n1 = 21 уникальный, N1 = 68 всего</th></tr></table>
+<table><tr><th>Операнд</th><th class="n">Кол-во</th></tr>
+<tr><td>n</td><td class="n">4</td></tr>
+<tr><td>m</td><td class="n">4</td></tr>
+<tr><td>s</td><td class="n">3</td></tr>
+<tr><td>a</td><td class="n">3</td></tr>
+<tr><td>i</td><td class="n">10</td></tr>
+<tr><td>j</td><td class="n">4</td></tr>
+<tr><td>0</td><td class="n">5</td></tr>
+<tr><td>100</td><td class="n">2</td></tr>
+<tr><th colspan="2">n2 = 8 уникальных, N2 = 35 всего</th></tr></table>
+</div>
+<h4>Расчёт</h4>
+<table><tr><th>Показатель</th><th>Формула</th><th>Значение</th></tr>
+<tr><td>Словарь n</td><td>21 + 8</td><td><b>29</b></td></tr>
+<tr><td>Длина N</td><td>68 + 35</td><td><b>103</b></td></tr>
+<tr><td>Объём V</td><td>103 · log₂29 = 103 · 4,858</td><td><b>≈ 500,4 бит</b></td></tr>
+<tr><td>Сложность D</td><td>(21/2)·(35/8) = 10,5 · 4,375</td><td><b>≈ 45,9</b></td></tr>
+<tr><td>Усилия E (H)</td><td>45,94 · 500,4</td><td><b>≈ 22 986</b></td></tr></table>
+<div class="box mem"><b>Вывод:</b> программа небольшая (V ≈ 500 бит), но сложность D ≈ 46 выше, чем у задачи 1.1 (≈ 31). Причина: операндов мало (8), а используются они часто, например <code>i</code> встречается 10 раз (N2/n2 ≈ 4,4). Это типично для работы с матрицами: много индексации <code>a[i][j]</code>. Поэтому и усилия выше: E ≈ 23 тыс. В целом программа простая, а её сложность определяется двойным циклом обхода матрицы.</div>
+</div></details>
+
+<details id="t1-3"><summary>1.3 Метрики стилистики. Консольный калькулятор <span class="stars">★★★★☆</span> <span class="tag">варианты 3, 6, 9, 12, 15, 18, 21, 24</span></summary><div class="in">
+<p><b>Условие:</b> консольная программа с вызовом <b>своего метода</b> (калькулятор), посчитать уровень комментированности, разбив код на равные части, а также N', L = V'/V, L', I. Вывод о качестве.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">// Функция calc: выполняет операцию op над a и b</span><span class="l">double calc(double a, double b, char op) {</span><span class="l">    if (op == '+') return a + b;</span><span class="l">    if (op == '-') return a - b;</span><span class="l">    if (op == '*') return a * b;</span><span class="l">    if (op == '/' &amp;&amp; b != 0) return a / b; // деление на 0 запрещено</span><span class="l">    return 0;</span><span class="l">}</span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    double x, y;  // два числа</span><span class="l">    char op;      // знак операции</span><span class="l">    cout &lt;&lt; "Введите пример (2 + 3): ";</span><span class="l">    cin &gt;&gt; x &gt;&gt; op &gt;&gt; y;</span><span class="l">    cout &lt;&lt; "Ответ: " &lt;&lt; calc(x, y, op);  // вызов своего метода</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<h4>Шаг 1. Уровень комментированности F = Nком / Nстр</h4>
+<table><tr><th>Часть кода</th><th>Строки</th><th>Комментарии (строки)</th><th>F</th><th>Норма ≥ 0,1?</th></tr>
+<tr><td>Часть 1 (функция calc)</td><td class="n">1–10 (10 строк)</td><td>4, 9 → 2</td><td class="n">2/10 = <b>0,2</b></td><td class="easy">да</td></tr>
+<tr><td>Часть 2 (main)</td><td class="n">11–20 (10 строк)</td><td>14, 15, 18 → 3</td><td class="n">3/10 = <b>0,3</b></td><td class="easy">да</td></tr>
+<tr><td>Вся программа</td><td class="n">20</td><td>5</td><td class="n">5/20 = <b>0,25</b></td><td class="easy">да</td></tr></table>
+<h4>Шаг 2. Метрики Холстеда (подсчёт по тем же правилам)</h4>
+<div class="two">
+<table><tr><th>Оператор</th><th class="n">Кол.</th><th>Оператор</th><th class="n">Кол.</th></tr>
+<tr><td>double</td><td class="n">4</td><td>==</td><td class="n">4</td></tr>
+<tr><td>calc</td><td class="n">2</td><td>!=</td><td class="n">1</td></tr>
+<tr><td>char</td><td class="n">2</td><td>&amp;&amp;</td><td class="n">1</td></tr>
+<tr><td>int</td><td class="n">1</td><td>return</td><td class="n">6</td></tr>
+<tr><td>main</td><td class="n">1</td><td>+</td><td class="n">1</td></tr>
+<tr><td>setlocale</td><td class="n">1</td><td>-</td><td class="n">1</td></tr>
+<tr><td>(</td><td class="n">8</td><td>*</td><td class="n">1</td></tr>
+<tr><td>)</td><td class="n">8</td><td>/</td><td class="n">1</td></tr>
+<tr><td>{</td><td class="n">2</td><td>cout</td><td class="n">2</td></tr>
+<tr><td>}</td><td class="n">2</td><td>&lt;&lt;</td><td class="n">3</td></tr>
+<tr><td>,</td><td class="n">6</td><td>cin</td><td class="n">1</td></tr>
+<tr><td>;</td><td class="n">12</td><td>&gt;&gt;</td><td class="n">3</td></tr>
+<tr><td>if</td><td class="n">4</td><td></td><td></td></tr>
+<tr><th colspan="4">n1 = 25, N1 = 78</th></tr></table>
+<table><tr><th>Операнд</th><th class="n">Кол.</th></tr>
+<tr><td>a</td><td class="n">5</td></tr><tr><td>b</td><td class="n">6</td></tr><tr><td>op</td><td class="n">8</td></tr>
+<tr><td>x</td><td class="n">3</td></tr><tr><td>y</td><td class="n">3</td></tr><tr><td>0</td><td class="n">3</td></tr>
+<tr><td>'+'  '-'  '*'  '/'</td><td class="n">по 1 (4)</td></tr>
+<tr><td>LC_ALL</td><td class="n">1</td></tr><tr><td>"Russian"</td><td class="n">1</td></tr>
+<tr><td>"Введите пример (2 + 3): "</td><td class="n">1</td></tr><tr><td>"Ответ: "</td><td class="n">1</td></tr>
+<tr><th colspan="2">n2 = 14, N2 = 36</th></tr></table>
+</div>
+<table><tr><th>Показатель</th><th>Формула</th><th>Значение</th></tr>
+<tr><td>n, N</td><td>25 + 14; 78 + 36</td><td><b>n = 39, N = 114</b></td></tr>
+<tr><td>V</td><td>N·log₂n = 114 · 5,285</td><td><b>≈ 602,5</b></td></tr>
+<tr><td>N' (теор. длина)</td><td>n1·log₂n1 + n2·log₂n2 = 25·4,644 + 14·3,807</td><td><b>≈ 169,4</b></td></tr>
+<tr><td>Отклонение N от N'</td><td>|169,4 − 114| / 114</td><td><b>≈ 49 % (&gt; 10 %)</b></td></tr>
+<tr><td>V' (теор. объём)</td><td>N'·log₂n = 169,4 · 5,285</td><td><b>≈ 895,3</b></td></tr>
+<tr><td>L (уровень качества)</td><td>V'/V = 895,3 / 602,5</td><td><b>≈ 1,49</b></td></tr>
+<tr><td>L'</td><td>2·n2 / (n1·N2) = 28 / (25·36) = 28/900</td><td><b>≈ 0,031</b></td></tr>
+<tr><td>I (интеллект. содержание)</td><td>L'·V = 0,0311 · 602,5</td><td><b>≈ 18,8</b></td></tr></table>
+<div class="box mem"><b>Вывод:</b> комментированность хорошая: F = 0,2 и 0,3 по частям и 0,25 в целом, норма 0,1 выполнена везде. При этом комментарии распределены неравномерно, во второй части их больше. Реальная длина N = 114 отличается от теоретической N' ≈ 169 больше чем на 10 %. По Холстеду это признак стилистических несовершенств, но для маленьких программ N и N' часто сильно расходятся (так сказано и в лекции). L &gt; 1, потому что программа короче «теоретической» (N &lt; N'), то есть написана компактно, без лишних операций. I ≈ 18,8 — информативность небольшая. Качество программирования удовлетворительное.</div>
+<p class="sub">Если преподаватель потребует «программу с созданием объекта» (как в Пр 4), можно обернуть <code>calc</code> в класс <code>class Calculator { public: double calc(...) }</code> и вызвать <code>Calculator c; c.calc(x, y, op);</code>. Таблицы тогда придётся пересчитать: добавятся операторы <code>class</code>, <code>public</code>, <code>:</code>, <code>.</code> и операнд <code>c</code>.</p>
+</div></details>
+
+<h2 id="task2">Задание 2 — метрика Чепина (13 задач)</h2>
+<div class="box key">
+<b>Шаблон ответа (как у преподавателя в Пр 2–3):</b>
+<ol>
+<li>Код программы с номерами строк.</li>
+<li>Таблица «Анализ исходного кода»: группа → переменные → номер строки, где объявлена.</li>
+<li>P = …, M = …, C = …, T = … (кратко, кто в какой группе и почему).</li>
+<li><b>Q = P + 2M + 3C + 0,5T = …</b></li>
+<li>Вывод: у преподавателя Q = 22 считается «сравнительно низким уровнем сложности, так как переменных немного и это не затрудняет понимание программы».</li>
+</ol>
+<b>Правило, по которому я разложил переменные</b> (оно совпадает с примером преподавателя «Простые числа в матрице»: n, m, a → P; i, j, k, d, b → M; p, клавиша → C):
+<ul>
+<li>P — то, что вводится (n, m, k, массив, заполненный через <code>cin</code>);</li>
+<li>M — счётчики циклов, результаты, новые массивы, промежуточные;</li>
+<li>C — флаги и переменные, которые управляют ходом программы (условие выхода, границы обхода);</li>
+<li>T — в моих программах паразитных переменных нет, T = 0. Это нормально, так и надо писать.</li>
+</ul>
+</div>
+<div class="box warn"><b>Если спросят «а почему i, j не управляющие?»</b> Ответ: «по примеру из практической счётчики циклов отнесены к модифицируемым, потому что они создаются и изменяются внутри программы. Если считать их управляющими, каждая такая переменная добавит к Q ещё +1, потому что вес меняется с 2 на 3». Покажи, что понимаешь оба варианта: это тянет на «5».</div>
+<div class="box">Во всех задачах размеры массивов взяты с запасом под ограничения из условия (100×100 и т.п.). Нумерация индексов с 0. Если нужен ответ «с 1», выводи <code>i + 1</code>.</div>
+
+<details id="t2-1"><summary>2.1 «Индексы максимального элемента» <span class="stars">★☆☆☆☆</span> <span class="tag">варианты 1, 14</span></summary><div class="in">
+<p><b>Условие:</b> найти индексы первого вхождения максимального элемента в массиве n×m.</p>
+<p><b>Идея:</b> запоминаем индексы текущего максимума. Сравниваем строго <code>&gt;</code>: при равенстве индексы не меняются, значит остаётся <b>первое</b> вхождение (с меньшим номером строки, а при равных строках — с меньшим столбцом).</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m;</span><span class="l">    int a[100][100];</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    int maxI = 0, maxJ = 0;              // индексы максимума</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            if (a[i][j] &gt; a[maxI][maxJ]) {  // строго "&gt;" -&gt; первое вхождение</span><span class="l">                maxI = i;</span><span class="l">                maxJ = j;</span><span class="l">            }</span><span class="l">    cout &lt;&lt; maxI &lt;&lt; " " &lt;&lt; maxJ;</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка объявления)</th><th class="n">Кол-во</th></tr>
+<tr><td>P — вводимые</td><td>n, m (5), a (6)</td><td class="n">3</td></tr>
+<tr><td>M — модифицируемые</td><td>i (8), j (9), maxI, maxJ (11)</td><td class="n">4</td></tr>
+<tr><td>C — управляющие</td><td>нет</td><td class="n">0</td></tr>
+<tr><td>T — паразитные</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 3 + 2·4 + 3·0 + 0,5·0 = 11</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 11 — низкая сложность. Переменных мало, управляющих (самый большой вес 3) нет совсем, паразитных нет. Больше всего в Q дают модифицируемые: счётчики и индексы максимума. Программа легко читается.</div>
+</div></details>
+
+<details id="t2-2"><summary>2.2 «Звёздочка в матрице» <span class="stars">★★☆☆☆</span> <span class="tag">варианты 2, 15</span></summary><div class="in">
+<p><b>Условие:</b> нечётное n ≤ 15. Массив n×n из «.», затем «*» в средней строке, среднем столбце и на обеих диагоналях.</p>
+<p><b>Идея:</b> середина c = n/2. Клетка (i, j) получает звёздочку, если <code>i == c</code> (средняя строка), <code>j == c</code> (средний столбец), <code>i == j</code> (главная диагональ) или <code>i + j == n - 1</code> (побочная диагональ).</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n;</span><span class="l">    char a[15][15];</span><span class="l">    cin &gt;&gt; n;</span><span class="l">    int c = n / 2;                       // индекс середины</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            if (i == c || j == c || i == j || i + j == n - 1)</span><span class="l">                a[i][j] = '*';</span><span class="l">            else</span><span class="l">                a[i][j] = '.';</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            cout &lt;&lt; a[i][j] &lt;&lt; " ";</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">Пример n = 7:</span><span class="l">* . . * . . *</span><span class="l">. * . * . * .</span><span class="l">. . * * * . .</span><span class="l">* * * * * * *</span><span class="l">. . * * * . .</span><span class="l">. * . * . * .</span><span class="l">* . . * . . *</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n (5)</td><td class="n">1</td></tr>
+<tr><td>M</td><td>a (6), c (8), i (9), j (10)</td><td class="n">4</td></tr>
+<tr><td>C</td><td>нет</td><td class="n">0</td></tr>
+<tr><td>T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 1 + 2·4 + 0 + 0 = 9</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 9 — низкая сложность. Входная переменная одна (n), остальные создаются внутри. Вся логика сосредоточена в одном условии с четырьмя частями.</div>
+</div></details>
+
+<details id="t2-3"><summary>2.3 «Диагональная матрица» (0 на главной, 1 рядом, 2 дальше…) <span class="stars">★★☆☆☆</span> <span class="tag">варианты 3, 16</span></summary><div class="in">
+<p><b>Идея (одна формула!):</b> число в клетке — это расстояние до главной диагонали: <code>a[i][j] = |i − j|</code>.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;cmath&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n;</span><span class="l">    int a[100][100];</span><span class="l">    cin &gt;&gt; n;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            a[i][j] = abs(i - j);        // расстояние до главной диагонали</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            cout &lt;&lt; a[i][j] &lt;&lt; " ";</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">Пример n = 5:</span><span class="l">0 1 2 3 4</span><span class="l">1 0 1 2 3</span><span class="l">2 1 0 1 2</span><span class="l">3 2 1 0 1</span><span class="l">4 3 2 1 0</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n (6)</td><td class="n">1</td></tr>
+<tr><td>M</td><td>a (7), i (9), j (10)</td><td class="n">3</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 1 + 2·3 = 7</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 7 — очень низкая сложность, это одна из самых простых программ: одна входная переменная и три внутренние, ветвлений нет.</div>
+</div></details>
+
+<details id="t2-4"><summary>2.4 «Перестановка столбцов» <span class="stars">★☆☆☆☆</span> <span class="tag">варианты 4, 17</span></summary><div class="in">
+<p><b>Идея:</b> в каждой строке меняем местами элементы в столбцах c1 и c2 через временную переменную t.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m, c1, c2;                    // c1, c2 - это i и j из условия</span><span class="l">    int a[100][100];</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    cin &gt;&gt; c1 &gt;&gt; c2;</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        int t = a[i][c1];                // обмен через временную</span><span class="l">        a[i][c1] = a[i][c2];</span><span class="l">        a[i][c2] = t;</span><span class="l">    }</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cout &lt;&lt; a[i][j] &lt;&lt; " ";</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n, m, c1, c2 (5), a (6)</td><td class="n">5</td></tr>
+<tr><td>M</td><td>a (6) — меняется в строках 14–15, i (8), j (9), t (13)</td><td class="n">4</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 5 + 2·4 = 13</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 13 — низкая сложность. Особенность: массив a стоит <b>в двух группах</b>. Он вводится (P) и затем изменяется (M), а Чепин требует учитывать переменную в каждой функции, которую она выполняет.</div>
+</div></details>
+
+<details id="t2-5"><summary>2.5 «Симметрия матрицы» (YES / NO) <span class="stars">★☆☆☆☆</span> <span class="tag">варианты 5, 18</span></summary><div class="in">
+<p><b>Идея:</b> матрица симметрична относительно главной диагонали, если <code>a[i][j] == a[j][i]</code> для всех i, j. Флаг <code>sym</code> сбрасываем при первом несовпадении.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n;</span><span class="l">    int a[10][10];</span><span class="l">    cin &gt;&gt; n;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    bool sym = true;                     // флаг симметрии</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            if (a[i][j] != a[j][i])</span><span class="l">                sym = false;</span><span class="l">    if (sym)</span><span class="l">        cout &lt;&lt; "YES";</span><span class="l">    else</span><span class="l">        cout &lt;&lt; "NO";</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n (5), a (6)</td><td class="n">2</td></tr>
+<tr><td>M</td><td>i (8), j (9)</td><td class="n">2</td></tr>
+<tr><td>C</td><td>sym (11) — флаг, по нему выбирается ветка YES/NO</td><td class="n">1</td></tr>
+<tr><td>T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 2 + 2·2 + 3·1 = 9</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 9 — низкая сложность. Есть одна управляющая переменная (флаг sym), она даёт треть всей метрики (3 из 9). Флаги сильнее всего влияют на сложность потока управления, поэтому у них вес 3.</div>
+</div></details>
+
+<details id="t2-6"><summary>2.6 «K-я диагональ» <span class="stars">★★☆☆☆</span> <span class="tag">варианты 6, 19</span></summary><div class="in">
+<p><b>Идея:</b> на k-й диагонали ниже главной выполняется <code>i − j = k</code>, отсюда <code>j = i − k</code>. При k &lt; 0 получаются диагонали выше главной, при k = 0 — сама главная. Выводим, если j не выходит за границы.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, k;</span><span class="l">    int a[10][10];</span><span class="l">    cin &gt;&gt; n;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    cin &gt;&gt; k;</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        int j = i - k;                   // на k-й диагонали i - j = k</span><span class="l">        if (j &gt;= 0 &amp;&amp; j &lt; n)</span><span class="l">            cout &lt;&lt; a[i][j] &lt;&lt; " ";</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">Матрица 4×4, a[i][j] = 10·i + j:</span><span class="l">k =  1  →  10 21 32</span><span class="l">k = -1  →  1 12 23</span><span class="l">k =  0  →  0 11 22 33</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n, k (5), a (6)</td><td class="n">3</td></tr>
+<tr><td>M</td><td>i (8), j (9 и 13)</td><td class="n">2</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 3 + 2·2 = 7</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 7 — очень низкая сложность. Решение держится на одной формуле j = i − k. Переменная j объявлена дважды в разных блоках, но считается один раз.</div>
+</div></details>
+
+<details id="t2-7"><summary>2.7 «Транспонирование» <span class="stars">★☆☆☆☆</span> <span class="tag">варианты 7, 20</span></summary><div class="in">
+<p><b>Идея:</b> строки становятся столбцами: <code>b[j][i] = a[i][j]</code>. Новый массив имеет размер m×n. Массивы объявлены глобально, потому что большой массив в функции может переполнить стек.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int a[100][100], b[100][100];</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m;</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            b[j][i] = a[i][j];           // строка -&gt; столбец</span><span class="l">    for (int i = 0; i &lt; m; i++) {        // b имеет размер m x n</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            cout &lt;&lt; b[i][j] &lt;&lt; " ";</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>a (4), n, m (7)</td><td class="n">3</td></tr>
+<tr><td>M</td><td>b (4), i (9), j (10)</td><td class="n">3</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 3 + 2·3 = 9</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 9 — низкая сложность. Есть исходные данные и один результирующий массив, без ветвлений.</div>
+</div></details>
+
+<details id="t2-8"><summary>2.8 «Кинотеатр» (k соседних свободных мест) <span class="stars">★★★☆☆</span> <span class="tag">варианты 8, 21</span></summary><div class="in">
+<p><b>Идея:</b> в каждом ряду считаем, сколько свободных мест (0) идёт <b>подряд</b> (cnt): на 0 увеличиваем, на 1 сбрасываем. Как только cnt ≥ k, запоминаем номер ряда (с 1) и поднимаем флаг found, внешний цикл останавливается. Если ряда нет, выводим 0.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m, k;</span><span class="l">    int a[20][20];</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    cin &gt;&gt; k;</span><span class="l">    int row = 0;                         // ответ (0 - нет ряда)</span><span class="l">    bool found = false;                  // флаг "ряд найден"</span><span class="l">    for (int i = 0; i &lt; n &amp;&amp; !found; i++) {</span><span class="l">        int cnt = 0;                     // свободных мест подряд</span><span class="l">        for (int j = 0; j &lt; m; j++) {</span><span class="l">            if (a[i][j] == 0)</span><span class="l">                cnt++;</span><span class="l">            else</span><span class="l">                cnt = 0;</span><span class="l">            if (cnt &gt;= k) {</span><span class="l">                found = true;</span><span class="l">                row = i + 1;             // ряды нумеруются с 1</span><span class="l">            }</span><span class="l">        }</span><span class="l">    }</span><span class="l">    cout &lt;&lt; row;</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">Ряды: 1 0 1 0 0 / 0 0 0 1 1 / 1 1 0 0 0,  k = 3  →  2</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n, m, k (5), a (6)</td><td class="n">4</td></tr>
+<tr><td>M</td><td>i (8), j (9), row (12), cnt (15)</td><td class="n">4</td></tr>
+<tr><td>C</td><td>found (13) — флаг, останавливает поиск</td><td class="n">1</td></tr>
+<tr><td>T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 4 + 2·4 + 3·1 = 15</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 15 — сложность низкая, но выше, чем у большинства задач. В программе больше входных данных (4) и есть управляющий флаг, а логика сложнее: подсчёт подряд идущих мест со сбросом счётчика.</div>
+</div></details>
+
+<details id="t2-9"><summary>2.9 «Поворот матрицы на 90° по часовой» <span class="stars">★★☆☆☆</span> <span class="tag">варианты 9, 22</span></summary><div class="in">
+<p><b>Идея (формула):</b> <code>b[j][n − 1 − i] = a[i][j]</code>. Первая строка становится последним столбцом. Результат имеет размер m×n.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int a[100][100], b[100][100];</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m;</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cin &gt;&gt; a[i][j];</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            b[j][n - 1 - i] = a[i][j];   // поворот по часовой</span><span class="l">    for (int i = 0; i &lt; m; i++) {        // b имеет размер m x n</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            cout &lt;&lt; b[i][j] &lt;&lt; " ";</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">1 2 3      →    4 1</span><span class="l">4 5 6           5 2</span><span class="l">                6 3</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>a (4), n, m (7)</td><td class="n">3</td></tr>
+<tr><td>M</td><td>b (4), i (9), j (10)</td><td class="n">3</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 3 + 2·3 = 9</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 9 — низкая сложность. Структура та же, что у транспонирования. Трудность здесь не в переменных, а в формуле индексов, и метрика Чепина её не учитывает: это хороший пример ограничения метрики.</div>
+</div></details>
+
+<details id="t2-10"><summary>2.10 «Заполнение змейкой» <span class="stars">★★☆☆☆</span> <span class="tag">варианты 10, 23</span></summary><div class="in">
+<p><b>Идея:</b> чётные строки заполняем слева направо, нечётные справа налево. Число num растёт на 1.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;iomanip&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m;</span><span class="l">    int a[20][20];</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    int num = 1;                         // текущее число</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        if (i % 2 == 0)                  // чётная строка: слева направо</span><span class="l">            for (int j = 0; j &lt; m; j++)</span><span class="l">                a[i][j] = num++;</span><span class="l">        else                             // нечётная: справа налево</span><span class="l">            for (int j = m - 1; j &gt;= 0; j--)</span><span class="l">                a[i][j] = num++;</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cout &lt;&lt; setw(4) &lt;&lt; a[i][j];</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">n = 3, m = 5:</span><span class="l">   1   2   3   4   5</span><span class="l">  10   9   8   7   6</span><span class="l">  11  12  13  14  15</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n, m (6)</td><td class="n">2</td></tr>
+<tr><td>M</td><td>a (7), num (9), i (10), j (12)</td><td class="n">4</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 2 + 2·4 = 10</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 10 — низкая сложность. Направление выбирается по чётности строки (<code>i % 2</code>), отдельной управляющей переменной нет.</div>
+</div></details>
+
+<details id="t2-11"><summary>2.11 «Заполнение диагоналями» <span class="stars">★★★★☆</span> <span class="tag">варианты 11, 24</span></summary><div class="in">
+<p><b>Идея:</b> у всех клеток одной диагонали («/») одинаковая сумма <code>d = i + j</code>. Перебираем d от 0 до n+m−2, внутри идём по строкам i сверху вниз, <code>j = d − i</code>. Если j в границах, ставим следующее число.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;iomanip&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int a[100][100];</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m;</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    int num = 1;</span><span class="l">    for (int d = 0; d &lt;= n + m - 2; d++)   // d = i + j - номер диагонали</span><span class="l">        for (int i = 0; i &lt; n; i++) {</span><span class="l">            int j = d - i;</span><span class="l">            if (j &gt;= 0 &amp;&amp; j &lt; m)</span><span class="l">                a[i][j] = num++;</span><span class="l">        }</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cout &lt;&lt; setw(4) &lt;&lt; a[i][j];</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">n = 3, m = 5:</span><span class="l">   1   2   4   7  10</span><span class="l">   3   5   8  11  13</span><span class="l">   6   9  12  14  15</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n, m (8)</td><td class="n">2</td></tr>
+<tr><td>M</td><td>a (5), num (10), d (11), i (12), j (13)</td><td class="n">5</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 2 + 2·5 = 12</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 12 — низкая сложность, но выше, чем у змейки и шахматки: появилась ещё одна внутренняя переменная d (номер диагонали). Главная трудность — догадаться про i + j = const.</div>
+</div></details>
+
+<details id="t2-12"><summary>2.12 «Шахматный порядок» <span class="stars">★★☆☆☆</span> <span class="tag">варианты 12, 25</span></summary><div class="in">
+<p><b>Идея:</b> клетка того же цвета, что левый верхний угол, если <code>(i + j)</code> чётно. Туда пишем num++, в остальные 0.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;iomanip&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int a[100][100];</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m;</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    int num = 1;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            if ((i + j) % 2 == 0)        // "белая" клетка, как левый верхний угол</span><span class="l">                a[i][j] = num++;</span><span class="l">            else</span><span class="l">                a[i][j] = 0;</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cout &lt;&lt; setw(4) &lt;&lt; a[i][j];</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">n = 3, m = 5:</span><span class="l">   1   0   2   0   3</span><span class="l">   0   4   0   5   0</span><span class="l">   6   0   7   0   8</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n, m (8)</td><td class="n">2</td></tr>
+<tr><td>M</td><td>a (5), num (10), i (11), j (12)</td><td class="n">4</td></tr>
+<tr><td>C, T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 2 + 2·4 = 10</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 10 — низкая сложность, вся логика в одном условии <code>(i + j) % 2 == 0</code>.</div>
+</div></details>
+
+<details id="t2-13"><summary>2.13 «Заполнение спиралью» (самая сложная) <span class="stars">★★★★★</span> <span class="tag">варианты 13, 26</span></summary><div class="in">
+<p><b>Идея:</b> держим 4 границы: top, bot, lft, rgt. По кругу: вправо по верхней строке, затем top++; вниз по правому столбцу, затем rgt--; влево по нижней строке, затем bot--; вверх по левому столбцу, затем lft++. Проверка <code>num &lt;= n*m</code> внутри циклов нужна, чтобы не перезаписать клетки в конце для не квадратных матриц.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;iomanip&gt;</span><span class="l">using namespace std;</span><span class="l"> </span><span class="l">int a[100][100];</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    int n, m;</span><span class="l">    cin &gt;&gt; n &gt;&gt; m;</span><span class="l">    int top = 0, bot = n - 1, lft = 0, rgt = m - 1;  // границы</span><span class="l">    int num = 1;</span><span class="l">    while (num &lt;= n * m) {</span><span class="l">        for (int j = lft; j &lt;= rgt &amp;&amp; num &lt;= n * m; j++)   // вправо</span><span class="l">            a[top][j] = num++;</span><span class="l">        top++;</span><span class="l">        for (int i = top; i &lt;= bot &amp;&amp; num &lt;= n * m; i++)   // вниз</span><span class="l">            a[i][rgt] = num++;</span><span class="l">        rgt--;</span><span class="l">        for (int j = rgt; j &gt;= lft &amp;&amp; num &lt;= n * m; j--)   // влево</span><span class="l">            a[bot][j] = num++;</span><span class="l">        bot--;</span><span class="l">        for (int i = bot; i &gt;= top &amp;&amp; num &lt;= n * m; i--)   // вверх</span><span class="l">            a[i][lft] = num++;</span><span class="l">        lft++;</span><span class="l">    }</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        for (int j = 0; j &lt; m; j++)</span><span class="l">            cout &lt;&lt; setw(4) &lt;&lt; a[i][j];</span><span class="l">        cout &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<pre class="code"><span class="l">n = 3, m = 5:            n = 4, m = 4:</span><span class="l">   1   2   3   4   5        1   2   3   4</span><span class="l">  12  13  14  15   6       12  13  14   5</span><span class="l">  11  10   9   8   7       11  16  15   6</span><span class="l">                           10   9   8   7</span></pre>
+<table><tr><th>Группа</th><th>Переменные (строка)</th><th class="n">Кол-во</th></tr>
+<tr><td>P</td><td>n, m (8)</td><td class="n">2</td></tr>
+<tr><td>M</td><td>a (5), num (11), j (13), i (16)</td><td class="n">4</td></tr>
+<tr><td>C</td><td>top, bot, lft, rgt (10) — границы, управляют всеми четырьмя циклами</td><td class="n">4</td></tr>
+<tr><td>T</td><td>нет</td><td class="n">0</td></tr></table>
+<p><b>Q = 2 + 2·4 + 3·4 = 22</b></p>
+<div class="box mem"><b>Вывод:</b> Q = 22 — самая сложная из 13 задач, но по меркам примера преподавателя (тоже Q = 22) это «сравнительно низкий уровень». Больше половины Q (12 из 22) дают 4 управляющие переменные-границы: именно они делают поток управления запутанным.</div>
+</div></details>
+
+<h3>Сводка по всем задачам Чепина</h3>
+<table><tr><th>Задача</th><th class="n">P</th><th class="n">M</th><th class="n">C</th><th class="n">T</th><th class="n">Q</th></tr>
+<tr><td>2.1 Индексы максимума</td><td class="n">3</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n"><b>11</b></td></tr>
+<tr><td>2.2 Звёздочка</td><td class="n">1</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n"><b>9</b></td></tr>
+<tr><td>2.3 Диагональная матрица</td><td class="n">1</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n"><b>7</b></td></tr>
+<tr><td>2.4 Перестановка столбцов</td><td class="n">5</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n"><b>13</b></td></tr>
+<tr><td>2.5 Симметрия</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n"><b>9</b></td></tr>
+<tr><td>2.6 K-я диагональ</td><td class="n">3</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n"><b>7</b></td></tr>
+<tr><td>2.7 Транспонирование</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n"><b>9</b></td></tr>
+<tr><td>2.8 Кинотеатр</td><td class="n">4</td><td class="n">4</td><td class="n">1</td><td class="n">0</td><td class="n"><b>15</b></td></tr>
+<tr><td>2.9 Поворот</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n"><b>9</b></td></tr>
+<tr><td>2.10 Змейка</td><td class="n">2</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n"><b>10</b></td></tr>
+<tr><td>2.11 Диагонали</td><td class="n">2</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td class="n"><b>12</b></td></tr>
+<tr><td>2.12 Шахматка</td><td class="n">2</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n"><b>10</b></td></tr>
+<tr><td>2.13 Спираль</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n"><b>22</b></td></tr></table>
+
+<h2 id="task3">Задание 3 — измерения характеристик кода на C++ (12 задач)</h2>
+<div class="box key">
+<b>Что сдать (по Пр 5–6):</b> программа на C++ с <code>&lt;chrono&gt;</code>, <b>таблица замеров</b> (5 измерений и среднее для каждого размера), число операций (сравнений), <b>анализ и вывод</b>.<br>
+<b>Форма таблицы</b> (её заполняешь своими цифрами из программы):
+<table><tr><th>Размер</th><th>Изм. 1</th><th>Изм. 2</th><th>Изм. 3</th><th>Изм. 4</th><th>Изм. 5</th><th>Среднее</th><th>Сравнений</th></tr>
+<tr><td>100</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>1000</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+Все программы ниже сами делают 5 замеров и печатают среднее. <b>Время у каждого компьютера своё</b>, поэтому ниже даны <b>точные значения счётчиков</b> (они не зависят от компьютера) и то, <b>как должно расти время</b>. По ним ты проверишь, что всё работает правильно.
+</div>
+<div class="box warn"><b>Частые проблемы на экзамене:</b>
+<ul>
+<li>Время 0 мкс → алгоритм слишком быстрый. Переключись на <code>nanoseconds</code> или повтори вызов в цикле много раз и подели (так сделано в факториале и сумме).</li>
+<li>Кракозябры вместо русских букв → в начале <code>main</code> нужен <code>setlocale(LC_ALL, "Russian");</code> (уже есть в коде).</li>
+<li>В Visual Studio может ругаться на <code>srand(time(0))</code> (предупреждение о преобразовании типа) — это не ошибка, программа работает.</li>
+<li>Замеры в режиме <b>Release</b> быстрее и честнее, чем в Debug. Но в Debug тоже можно, просто числа будут больше.</li>
+</ul></div>
+
+<details id="t3-1"><summary>3.1 Сортировка пузырьком: время и число сравнений <span class="stars">★★☆☆☆</span> <span class="tag">варианты 1, 13, 25</span></summary><div class="in">
+<p><b>Идея:</b> пузырёк сравнивает соседей и меняет их местами. После каждого прохода самый большой элемент «всплывает» в конец, поэтому внутренний цикл каждый раз короче на 1. Сравнений всегда <b>n(n−1)/2</b>, это O(n²).</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">#include &lt;algorithm&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long cmpCount = 0;                  // счётчик сравнений</span><span class="l"> </span><span class="l">void bubbleSort(vector&lt;int&gt;&amp; a) {</span><span class="l">    int n = a.size();</span><span class="l">    for (int i = 0; i &lt; n - 1; i++)</span><span class="l">        for (int j = 0; j &lt; n - 1 - i; j++) {</span><span class="l">            cmpCount++;</span><span class="l">            if (a[j] &gt; a[j + 1])</span><span class="l">                swap(a[j], a[j + 1]);</span><span class="l">        }</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[3] = {100, 1000, 5000};</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        long long total = 0;</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; ": ";</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {          // 5 измерений</span><span class="l">            vector&lt;int&gt; a(n);</span><span class="l">            for (int i = 0; i &lt; n; i++)</span><span class="l">                a[i] = rand() % 10000;</span><span class="l">            cmpCount = 0;</span><span class="l">            auto start = high_resolution_clock::now();</span><span class="l">            bubbleSort(a);</span><span class="l">            auto end = high_resolution_clock::now();</span><span class="l">            long long t = duration_cast&lt;microseconds&gt;(end - start).count();</span><span class="l">            total += t;</span><span class="l">            cout &lt;&lt; t &lt;&lt; " ";</span><span class="l">        }</span><span class="l">        cout &lt;&lt; "| среднее = " &lt;&lt; total / 5.0 &lt;&lt; " мкс"</span><span class="l">             &lt;&lt; " | сравнений = " &lt;&lt; cmpCount &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Сравнений (точно)</th><th>Как растёт время</th></tr>
+<tr><td>100</td><td>4 950</td><td>база (десятки мкс)</td></tr>
+<tr><td>1 000</td><td>499 500</td><td>≈ в 100 раз больше, чем при 100</td></tr>
+<tr><td>5 000</td><td>12 497 500</td><td>≈ в 25 раз больше, чем при 1000</td></tr></table>
+<div class="box mem"><b>Вывод:</b> число сравнений равно n(n−1)/2 и не зависит от данных. Время растёт <b>квадратично</b>: при увеличении n в 10 раз время растёт примерно в 100 раз, а при увеличении в 5 раз — примерно в 25 раз. Сложность пузырька O(n²), поэтому он годится только для небольших массивов. Разброс между пятью замерами объясняется фоновыми процессами ОС, поэтому берём среднее.</div>
+</div></details>
+
+<details id="t3-2"><summary>3.2 Пузырёк vs сортировка выбором <span class="stars">★★★☆☆</span> <span class="tag">варианты 2, 14, 26</span></summary><div class="in">
+<p><b>Идея:</b> выбор на каждом шаге ищет минимум в неотсортированной части и делает <b>один</b> обмен. Сравнений у обоих одинаково, n(n−1)/2, но обменов у выбора не больше n−1, а у пузырька около n²/4. Оба алгоритма сортируют <b>одну и ту же копию</b> массива, чтобы сравнение было честным.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">#include &lt;algorithm&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long cmpCount = 0;</span><span class="l"> </span><span class="l">void bubbleSort(vector&lt;int&gt;&amp; a) {</span><span class="l">    int n = a.size();</span><span class="l">    for (int i = 0; i &lt; n - 1; i++)</span><span class="l">        for (int j = 0; j &lt; n - 1 - i; j++) {</span><span class="l">            cmpCount++;</span><span class="l">            if (a[j] &gt; a[j + 1])</span><span class="l">                swap(a[j], a[j + 1]);</span><span class="l">        }</span><span class="l">}</span><span class="l"> </span><span class="l">void selectionSort(vector&lt;int&gt;&amp; a) {</span><span class="l">    int n = a.size();</span><span class="l">    for (int i = 0; i &lt; n - 1; i++) {</span><span class="l">        int minIdx = i;                  // ищем минимум в хвосте</span><span class="l">        for (int j = i + 1; j &lt; n; j++) {</span><span class="l">            cmpCount++;</span><span class="l">            if (a[j] &lt; a[minIdx])</span><span class="l">                minIdx = j;</span><span class="l">        }</span><span class="l">        swap(a[i], a[minIdx]);           // один обмен за проход</span><span class="l">    }</span><span class="l">}</span><span class="l"> </span><span class="l">// замер одной сортировки на КОПИИ массива (у обоих одинаковые данные)</span><span class="l">long long measure(void (*sortFunc)(vector&lt;int&gt;&amp;), vector&lt;int&gt; a) {</span><span class="l">    cmpCount = 0;</span><span class="l">    auto start = high_resolution_clock::now();</span><span class="l">    sortFunc(a);</span><span class="l">    auto end = high_resolution_clock::now();</span><span class="l">    return duration_cast&lt;microseconds&gt;(end - start).count();</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[3] = {100, 1000, 5000};</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        long long tBubble = 0, tSelect = 0, cBubble = 0, cSelect = 0;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            vector&lt;int&gt; base(n);</span><span class="l">            for (int i = 0; i &lt; n; i++)</span><span class="l">                base[i] = rand() % 10000;</span><span class="l">            tBubble += measure(bubbleSort, base);    cBubble = cmpCount;</span><span class="l">            tSelect += measure(selectionSort, base); cSelect = cmpCount;</span><span class="l">        }</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; endl;</span><span class="l">        cout &lt;&lt; "  Пузырёк: " &lt;&lt; tBubble / 5.0 &lt;&lt; " мкс, сравнений " &lt;&lt; cBubble &lt;&lt; endl;</span><span class="l">        cout &lt;&lt; "  Выбором: " &lt;&lt; tSelect / 5.0 &lt;&lt; " мкс, сравнений " &lt;&lt; cSelect &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Сравнений: пузырёк</th><th>Сравнений: выбор</th><th>Обменов: пузырёк / выбор</th></tr>
+<tr><td>100</td><td>4 950</td><td>4 950</td><td>≈ 2 500 / ≤ 99</td></tr>
+<tr><td>1 000</td><td>499 500</td><td>499 500</td><td>≈ 250 000 / ≤ 999</td></tr>
+<tr><td>5 000</td><td>12 497 500</td><td>12 497 500</td><td>≈ 6 250 000 / ≤ 4 999</td></tr></table>
+<div class="box mem"><b>Вывод:</b> оба алгоритма имеют сложность O(n²) и делают одинаковое число сравнений n(n−1)/2. Но сортировка выбором работает <b>быстрее</b> (обычно в 2–3 раза), потому что делает гораздо меньше обменов (не больше n−1). Время обоих растёт квадратично (×100 при n×10). Значит, при равном числе сравнений эффективность определяется ещё и числом перестановок.</div>
+</div></details>
+
+<details id="t3-3"><summary>3.3 Линейный поиск (начало / середина / конец / нет) <span class="stars">★★☆☆☆</span> <span class="tag">варианты 3, 15</span></summary><div class="in">
+<p><b>Идея:</b> идём по массиву с начала до совпадения. Массив состоит из разных чисел, перемешанных случайно (<code>shuffle</code>), поэтому позиция искомого элемента известна точно. Время одного поиска маленькое, поэтому оно в наносекундах.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;random&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">#include &lt;algorithm&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long cmpCount = 0;</span><span class="l"> </span><span class="l">int linearSearch(const vector&lt;int&gt;&amp; a, int x) {</span><span class="l">    for (int i = 0; i &lt; (int)a.size(); i++) {</span><span class="l">        cmpCount++;</span><span class="l">        if (a[i] == x)</span><span class="l">            return i;</span><span class="l">    }</span><span class="l">    return -1;                           // не найден</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    mt19937 gen(time(0));</span><span class="l">    int sizes[3] = {1000, 10000, 100000};</span><span class="l">    const char* names[4] = {"начало", "середина", "конец", "нет в массиве"};</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        vector&lt;int&gt; a(n);</span><span class="l">        for (int i = 0; i &lt; n; i++)</span><span class="l">            a[i] = i;                    // все числа разные</span><span class="l">        shuffle(a.begin(), a.end(), gen); // перемешиваем -&gt; случайный массив</span><span class="l">        int targets[4] = {a[0], a[n / 2], a[n - 1], -1};</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; endl;</span><span class="l">        for (int t = 0; t &lt; 4; t++) {</span><span class="l">            long long total = 0;</span><span class="l">            for (int run = 1; run &lt;= 5; run++) {</span><span class="l">                cmpCount = 0;</span><span class="l">                auto start = high_resolution_clock::now();</span><span class="l">                linearSearch(a, targets[t]);</span><span class="l">                auto end = high_resolution_clock::now();</span><span class="l">                total += duration_cast&lt;nanoseconds&gt;(end - start).count();</span><span class="l">            }</span><span class="l">            cout &lt;&lt; "  " &lt;&lt; names[t] &lt;&lt; ": " &lt;&lt; total / 5.0 &lt;&lt; " нс, сравнений "</span><span class="l">                 &lt;&lt; cmpCount &lt;&lt; endl;</span><span class="l">        }</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Начало</th><th>Середина</th><th>Конец</th><th>Отсутствует</th></tr>
+<tr><td>1 000</td><td>1</td><td>501</td><td>1 000</td><td>1 000</td></tr>
+<tr><td>10 000</td><td>1</td><td>5 001</td><td>10 000</td><td>10 000</td></tr>
+<tr><td>100 000</td><td>1</td><td>50 001</td><td>100 000</td><td>100 000</td></tr></table>
+<p class="sub">В таблице — число сравнений, оно точное. Время пропорционально числу сравнений.</p>
+<div class="box mem"><b>Вывод:</b> число сравнений равно позиции элемента: лучший случай — 1 (элемент в начале), средний — около n/2, худший — n (элемент в конце или отсутствует). Время растёт <b>линейно</b> с ростом n (×10 при n×10), сложность O(n). Поиск отсутствующего элемента всегда самый долгий, потому что приходится просмотреть весь массив.</div>
+</div></details>
+
+<details id="t3-4"><summary>3.4 Линейный vs бинарный поиск <span class="stars">★★★☆☆</span> <span class="tag">варианты 4, 16</span></summary><div class="in">
+<p><b>Идея:</b> бинарный поиск работает только в <b>отсортированном</b> массиве. Смотрим на середину и отбрасываем половину, где элемента быть не может. Шагов не больше ⌊log₂n⌋ + 1. Ищем последний элемент (худший случай для линейного) и отсутствующее число 1.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long cmpCount = 0;</span><span class="l"> </span><span class="l">int linearSearch(const vector&lt;int&gt;&amp; a, int x) {</span><span class="l">    for (int i = 0; i &lt; (int)a.size(); i++) {</span><span class="l">        cmpCount++;</span><span class="l">        if (a[i] == x)</span><span class="l">            return i;</span><span class="l">    }</span><span class="l">    return -1;</span><span class="l">}</span><span class="l"> </span><span class="l">int binarySearch(const vector&lt;int&gt;&amp; a, int x) {   // массив ОТСОРТИРОВАН</span><span class="l">    int lo = 0, hi = a.size() - 1;</span><span class="l">    while (lo &lt;= hi) {</span><span class="l">        int mid = (lo + hi) / 2;</span><span class="l">        cmpCount++;                      // одно сравнение с ключом за шаг</span><span class="l">        if (a[mid] == x)</span><span class="l">            return mid;</span><span class="l">        if (a[mid] &lt; x)</span><span class="l">            lo = mid + 1;</span><span class="l">        else</span><span class="l">            hi = mid - 1;</span><span class="l">    }</span><span class="l">    return -1;</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    int sizes[3] = {1000, 10000, 100000};</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        vector&lt;int&gt; a(n);</span><span class="l">        for (int i = 0; i &lt; n; i++)</span><span class="l">            a[i] = i * 2;                // 0, 2, 4, ... - отсортирован</span><span class="l">        int targets[2] = {a[n - 1], 1};  // есть (последний) / нет (нечётное)</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; endl;</span><span class="l">        for (int t = 0; t &lt; 2; t++) {</span><span class="l">            long long tLin = 0, tBin = 0, cLin = 0, cBin = 0;</span><span class="l">            for (int run = 1; run &lt;= 5; run++) {</span><span class="l">                cmpCount = 0;</span><span class="l">                auto s1 = high_resolution_clock::now();</span><span class="l">                linearSearch(a, targets[t]);</span><span class="l">                auto e1 = high_resolution_clock::now();</span><span class="l">                cLin = cmpCount;</span><span class="l">                cmpCount = 0;</span><span class="l">                auto s2 = high_resolution_clock::now();</span><span class="l">                binarySearch(a, targets[t]);</span><span class="l">                auto e2 = high_resolution_clock::now();</span><span class="l">                cBin = cmpCount;</span><span class="l">                tLin += duration_cast&lt;nanoseconds&gt;(e1 - s1).count();</span><span class="l">                tBin += duration_cast&lt;nanoseconds&gt;(e2 - s2).count();</span><span class="l">            }</span><span class="l">            cout &lt;&lt; (t == 0 ? "  существующий: " : "  отсутствующий: ")</span><span class="l">                 &lt;&lt; "линейный " &lt;&lt; tLin / 5.0 &lt;&lt; " нс (" &lt;&lt; cLin &lt;&lt; " сравн.), "</span><span class="l">                 &lt;&lt; "бинарный " &lt;&lt; tBin / 5.0 &lt;&lt; " нс (" &lt;&lt; cBin &lt;&lt; " сравн.)" &lt;&lt; endl;</span><span class="l">        }</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Линейный: есть / нет</th><th>Бинарный: есть / нет</th></tr>
+<tr><td>1 000</td><td>1 000 / 1 000</td><td>10 / 10</td></tr>
+<tr><td>10 000</td><td>10 000 / 10 000</td><td>14 / 13</td></tr>
+<tr><td>100 000</td><td>100 000 / 100 000</td><td>17 / 17</td></tr></table>
+<div class="box mem"><b>Вывод:</b> линейный поиск делает до n сравнений, O(n), и его время растёт в 10 раз при n×10. Бинарный делает не больше log₂n + 1 сравнений, O(log n): при росте массива в 100 раз число сравнений выросло только с 10 до 17. На 100 000 элементов бинарный поиск почти в 6 000 раз экономнее по сравнениям (100 000 против 17). Минус бинарного — массив должен быть отсортирован заранее. Для отсутствующего элемента линейный поиск всегда проходит весь массив, а бинарному это почти ничего не стоит.</div>
+</div></details>
+
+<details id="t3-5"><summary>3.5 Факториал: итеративно vs рекурсивно <span class="stars">★★☆☆☆</span> <span class="tag">варианты 5, 17</span></summary><div class="in">
+<p><b>Идея:</b> итеративно — цикл с умножением, рекурсивно — n! = n·(n−1)!. Тип <code>unsigned long long</code>: 20! — максимум, который в него помещается (21! уже переполнит). Один вызов длится наносекунды, поэтому вызываем 1 000 000 раз и делим. <code>volatile sink</code> не даёт компилятору выбросить вычисления.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">unsigned long long factIter(int n) {     // итеративно: цикл</span><span class="l">    unsigned long long r = 1;</span><span class="l">    for (int i = 2; i &lt;= n; i++)</span><span class="l">        r *= i;</span><span class="l">    return r;</span><span class="l">}</span><span class="l"> </span><span class="l">unsigned long long factRec(int n) {      // рекурсивно: n! = n * (n-1)!</span><span class="l">    if (n &lt;= 1)</span><span class="l">        return 1;</span><span class="l">    return n * factRec(n - 1);</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    int values[4] = {5, 10, 15, 20};     // 20! - максимум для unsigned long long</span><span class="l">    const int REP = 1000000;             // один вызов слишком быстрый -&gt; повторяем</span><span class="l">    volatile unsigned long long sink;    // чтобы компилятор не выкинул вызовы</span><span class="l">    for (int v = 0; v &lt; 4; v++) {</span><span class="l">        int n = values[v];</span><span class="l">        double tIter = 0, tRec = 0;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            auto s1 = high_resolution_clock::now();</span><span class="l">            for (int r = 0; r &lt; REP; r++) sink = factIter(n);</span><span class="l">            auto e1 = high_resolution_clock::now();</span><span class="l">            auto s2 = high_resolution_clock::now();</span><span class="l">            for (int r = 0; r &lt; REP; r++) sink = factRec(n);</span><span class="l">            auto e2 = high_resolution_clock::now();</span><span class="l">            tIter += duration_cast&lt;nanoseconds&gt;(e1 - s1).count() / (double)REP;</span><span class="l">            tRec  += duration_cast&lt;nanoseconds&gt;(e2 - s2).count() / (double)REP;</span><span class="l">        }</span><span class="l">        cout &lt;&lt; n &lt;&lt; "! = " &lt;&lt; factIter(n) &lt;&lt; " | итер. " &lt;&lt; tIter / 5</span><span class="l">             &lt;&lt; " нс | рекурс. " &lt;&lt; tRec / 5 &lt;&lt; " нс" &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>n!</th><th>Умножений (итер.)</th><th>Вызовов (рекурс.)</th></tr>
+<tr><td>5</td><td>120</td><td>4</td><td>5</td></tr>
+<tr><td>10</td><td>3 628 800</td><td>9</td><td>10</td></tr>
+<tr><td>15</td><td>1 307 674 368 000</td><td>14</td><td>15</td></tr>
+<tr><td>20</td><td>2 432 902 008 176 640 000</td><td>19</td><td>20</td></tr></table>
+<div class="box mem"><b>Вывод:</b> оба способа имеют сложность O(n), и время растёт линейно с ростом n. Но рекурсия <b>медленнее</b> (обычно в 2–5 раз): каждый вызов функции требует затрат на стек (передача параметра, адрес возврата). Итеративный вариант эффективнее и не рискует переполнить стек. Ещё один вывод: при n &gt; 20 нужен другой тип данных, потому что факториал растёт очень быстро.</div>
+</div></details>
+
+<details id="t3-6"><summary>3.6 Числа Фибоначчи: рекурсия vs итерация <span class="stars">★★★☆☆</span> <span class="tag">варианты 6, 18</span></summary><div class="in">
+<p><b>Идея:</b> рекурсия <code>F(n) = F(n−1) + F(n−2)</code> пересчитывает одно и то же много раз, вызовов получается 2·F(n+1) − 1, это экспоненциальный рост. Итерация — просто n шагов.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long callCount = 0;                 // счётчик вызовов рекурсии</span><span class="l"> </span><span class="l">long long fibRec(int n) {</span><span class="l">    callCount++;</span><span class="l">    if (n &lt; 2)</span><span class="l">        return n;</span><span class="l">    return fibRec(n - 1) + fibRec(n - 2);</span><span class="l">}</span><span class="l"> </span><span class="l">long long fibIter(int n) {</span><span class="l">    long long a = 0, b = 1;</span><span class="l">    for (int i = 0; i &lt; n; i++) {</span><span class="l">        long long t = a + b;</span><span class="l">        a = b;</span><span class="l">        b = t;</span><span class="l">    }</span><span class="l">    return a;</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    int values[4] = {10, 20, 30, 35};</span><span class="l">    for (int v = 0; v &lt; 4; v++) {</span><span class="l">        int n = values[v];</span><span class="l">        long long tRec = 0, tIter = 0, res = 0;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            callCount = 0;</span><span class="l">            auto s1 = high_resolution_clock::now();</span><span class="l">            res = fibRec(n);</span><span class="l">            auto e1 = high_resolution_clock::now();</span><span class="l">            auto s2 = high_resolution_clock::now();</span><span class="l">            fibIter(n);</span><span class="l">            auto e2 = high_resolution_clock::now();</span><span class="l">            tRec  += duration_cast&lt;microseconds&gt;(e1 - s1).count();</span><span class="l">            tIter += duration_cast&lt;nanoseconds&gt;(e2 - s2).count();</span><span class="l">        }</span><span class="l">        cout &lt;&lt; "F(" &lt;&lt; n &lt;&lt; ") = " &lt;&lt; res</span><span class="l">             &lt;&lt; " | рекурс. " &lt;&lt; tRec / 5.0 &lt;&lt; " мкс, вызовов " &lt;&lt; callCount</span><span class="l">             &lt;&lt; " | итер. " &lt;&lt; tIter / 5.0 &lt;&lt; " нс, шагов " &lt;&lt; n &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>F(n)</th><th>Вызовов рекурсии (точно)</th><th>Шагов итерации</th></tr>
+<tr><td>10</td><td>55</td><td>177</td><td>10</td></tr>
+<tr><td>20</td><td>6 765</td><td>21 891</td><td>20</td></tr>
+<tr><td>30</td><td>832 040</td><td>2 692 537</td><td>30</td></tr>
+<tr><td>35</td><td>9 227 465</td><td>29 860 703</td><td>35</td></tr></table>
+<div class="box mem"><b>Вывод:</b> рекурсивный алгоритм экспоненциальный, примерно O(1,618ⁿ): при n + 10 число вызовов растёт примерно в 123 раза, а при n = 35 их уже почти 30 млн, и время идёт на сотни миллисекунд и секунды. Итеративный алгоритм линейный, O(n): время в наносекундах почти не меняется. Итерация эффективнее на порядки, а рекурсию без запоминания результатов для Фибоначчи использовать нельзя.</div>
+<p class="sub">При n = 35 в режиме Debug рекурсия может считаться несколько секунд (5 замеров), это нормально, просто подожди.</p>
+</div></details>
+
+<details id="t3-7"><summary>3.7 Поиск максимального элемента <span class="stars">★★☆☆☆</span> <span class="tag">варианты 7, 19</span></summary><div class="in">
+<p><b>Идея:</b> берём первый элемент за максимум и сравниваем с ним все остальные. Сравнений ровно n − 1.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long cmpCount = 0;</span><span class="l"> </span><span class="l">int findMax(const vector&lt;int&gt;&amp; a) {</span><span class="l">    int mx = a[0];</span><span class="l">    for (int i = 1; i &lt; (int)a.size(); i++) {</span><span class="l">        cmpCount++;</span><span class="l">        if (a[i] &gt; mx)</span><span class="l">            mx = a[i];</span><span class="l">    }</span><span class="l">    return mx;</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[4] = {1000, 10000, 100000, 1000000};</span><span class="l">    for (int s = 0; s &lt; 4; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        vector&lt;int&gt; a(n);</span><span class="l">        for (int i = 0; i &lt; n; i++)</span><span class="l">            a[i] = rand();</span><span class="l">        long long total = 0;</span><span class="l">        int mx = 0;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            cmpCount = 0;</span><span class="l">            auto start = high_resolution_clock::now();</span><span class="l">            mx = findMax(a);</span><span class="l">            auto end = high_resolution_clock::now();</span><span class="l">            total += duration_cast&lt;microseconds&gt;(end - start).count();</span><span class="l">        }</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; " | max = " &lt;&lt; mx &lt;&lt; " | среднее "</span><span class="l">             &lt;&lt; total / 5.0 &lt;&lt; " мкс | сравнений " &lt;&lt; cmpCount &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Сравнений</th><th>Время</th></tr>
+<tr><td>1 000</td><td>999</td><td>единицы мкс</td></tr>
+<tr><td>10 000</td><td>9 999</td><td>≈ ×10</td></tr>
+<tr><td>100 000</td><td>99 999</td><td>≈ ×10</td></tr>
+<tr><td>1 000 000</td><td>999 999</td><td>≈ ×10</td></tr></table>
+<div class="box mem"><b>Вывод:</b> число сравнений равно n − 1 и не зависит от значений. Время растёт <b>прямо пропорционально</b> размеру массива (×10 при n×10), сложность O(n) — линейная зависимость. На маленьких массивах (1000) время может показывать 0–1 мкс, и погрешность там больше, поэтому нужны 5 замеров и среднее.</div>
+</div></details>
+
+<details id="t3-8"><summary>3.8 Сумма элементов: цикл vs рекурсия <span class="stars">★★★☆☆</span> <span class="tag">варианты 8, 20</span></summary><div class="in">
+<p><b>Идея:</b> цикл складывает элементы по очереди. Рекурсия: сумма n элементов = последний + сумма n−1, база — n = 0. Обе делают n сложений, но рекурсия ещё делает n + 1 вызовов функции.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long sumLoop(const int* a, int n) {</span><span class="l">    long long s = 0;</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        s += a[i];</span><span class="l">    return s;</span><span class="l">}</span><span class="l"> </span><span class="l">long long sumRec(const int* a, int n) {  // сумма n элементов = последний + сумма n-1</span><span class="l">    if (n == 0)</span><span class="l">        return 0;</span><span class="l">    return a[n - 1] + sumRec(a, n - 1);</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[3] = {100, 1000, 10000};</span><span class="l">    const int REP = 1000;                // повторяем, т.к. один проход очень быстрый</span><span class="l">    volatile long long sink;</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        vector&lt;int&gt; a(n);</span><span class="l">        for (int i = 0; i &lt; n; i++)</span><span class="l">            a[i] = rand() % 100;</span><span class="l">        double tLoop = 0, tRec = 0;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            auto s1 = high_resolution_clock::now();</span><span class="l">            for (int r = 0; r &lt; REP; r++) sink = sumLoop(a.data(), n);</span><span class="l">            auto e1 = high_resolution_clock::now();</span><span class="l">            auto s2 = high_resolution_clock::now();</span><span class="l">            for (int r = 0; r &lt; REP; r++) sink = sumRec(a.data(), n);</span><span class="l">            auto e2 = high_resolution_clock::now();</span><span class="l">            tLoop += duration_cast&lt;nanoseconds&gt;(e1 - s1).count() / (double)REP;</span><span class="l">            tRec  += duration_cast&lt;nanoseconds&gt;(e2 - s2).count() / (double)REP;</span><span class="l">        }</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; " | сумма " &lt;&lt; sumLoop(a.data(), n)</span><span class="l">             &lt;&lt; " | цикл " &lt;&lt; tLoop / 5 &lt;&lt; " нс | рекурсия " &lt;&lt; tRec / 5</span><span class="l">             &lt;&lt; " нс (глубина " &lt;&lt; n + 1 &lt;&lt; " вызовов)" &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Сложений</th><th>Вызовов рекурсии</th><th>Глубина стека</th></tr>
+<tr><td>100</td><td>100</td><td>101</td><td>101</td></tr>
+<tr><td>1 000</td><td>1 000</td><td>1 001</td><td>1 001</td></tr>
+<tr><td>10 000</td><td>10 000</td><td>10 001</td><td>10 001</td></tr></table>
+<div class="box mem"><b>Вывод:</b> оба варианта имеют сложность O(n), и время растёт линейно. Рекурсия <b>медленнее</b> цикла в несколько раз из-за накладных расходов на вызов функции. Особенность рекурсивного подхода — он расходует память стека: глубина рекурсии равна n + 1, и при очень больших n (сотни тысяч) программа упадёт с <b>переполнением стека</b> (Stack overflow). Цикл таких ограничений не имеет. Вывод: для суммы цикл лучше, а рекурсия наглядна, но неэффективна.</div>
+</div></details>
+
+<details id="t3-9"><summary>3.9 Сложение и умножение матриц <span class="stars">★★★☆☆</span> <span class="tag">варианты 9, 21</span></summary><div class="in">
+<p><b>Идея:</b> сложение — каждый элемент один раз (n² операций). Умножение — для каждой из n² клеток сумма n произведений (n³ операций). Матрицы объявлены глобально, чтобы не переполнить стек.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">const int MAXN = 200;</span><span class="l">int A[MAXN][MAXN], B[MAXN][MAXN];</span><span class="l">long long C[MAXN][MAXN];</span><span class="l"> </span><span class="l">void addMatrix(int n) {                  // n*n сложений -&gt; O(n^2)</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; n; j++)</span><span class="l">            C[i][j] = A[i][j] + B[i][j];</span><span class="l">}</span><span class="l"> </span><span class="l">void mulMatrix(int n) {                  // n*n*n умножений -&gt; O(n^3)</span><span class="l">    for (int i = 0; i &lt; n; i++)</span><span class="l">        for (int j = 0; j &lt; n; j++) {</span><span class="l">            C[i][j] = 0;</span><span class="l">            for (int k = 0; k &lt; n; k++)</span><span class="l">                C[i][j] += (long long)A[i][k] * B[k][j];</span><span class="l">        }</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[3] = {50, 100, 200};</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        for (int i = 0; i &lt; n; i++)</span><span class="l">            for (int j = 0; j &lt; n; j++) {</span><span class="l">                A[i][j] = rand() % 100;</span><span class="l">                B[i][j] = rand() % 100;</span><span class="l">            }</span><span class="l">        long long tAdd = 0, tMul = 0;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            auto s1 = high_resolution_clock::now();</span><span class="l">            addMatrix(n);</span><span class="l">            auto e1 = high_resolution_clock::now();</span><span class="l">            auto s2 = high_resolution_clock::now();</span><span class="l">            mulMatrix(n);</span><span class="l">            auto e2 = high_resolution_clock::now();</span><span class="l">            tAdd += duration_cast&lt;microseconds&gt;(e1 - s1).count();</span><span class="l">            tMul += duration_cast&lt;microseconds&gt;(e2 - s2).count();</span><span class="l">        }</span><span class="l">        cout &lt;&lt; n &lt;&lt; "x" &lt;&lt; n &lt;&lt; " | сложение " &lt;&lt; tAdd / 5.0 &lt;&lt; " мкс ("</span><span class="l">             &lt;&lt; (long long)n * n &lt;&lt; " оп.) | умножение " &lt;&lt; tMul / 5.0 &lt;&lt; " мкс ("</span><span class="l">             &lt;&lt; (long long)n * n * n &lt;&lt; " оп.)" &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>Размер</th><th>Операций сложения (n²)</th><th>Умножений (n³)</th><th>Рост времени при n×2</th></tr>
+<tr><td>50×50</td><td>2 500</td><td>125 000</td><td>—</td></tr>
+<tr><td>100×100</td><td>10 000</td><td>1 000 000</td><td>сложение ≈ ×4, умножение ≈ ×8</td></tr>
+<tr><td>200×200</td><td>40 000</td><td>8 000 000</td><td>сложение ≈ ×4, умножение ≈ ×8</td></tr></table>
+<div class="box mem"><b>Вывод:</b> сложение имеет сложность O(n²): при удвоении размера время растёт примерно в 4 раза. Умножение — O(n³): при удвоении растёт примерно в 8 раз. Поэтому умножение во много раз медленнее сложения, и разрыв растёт с размером: у 50×50 умножение «дороже» в 50 раз по операциям, у 200×200 — в 200 раз.</div>
+</div></details>
+
+<details id="t3-10"><summary>3.10 Сортировка вставками: случайный / отсортированный / обратный <span class="stars">★★★★☆</span> <span class="tag">варианты 10, 22</span></summary><div class="in">
+<p><b>Идея:</b> берём очередной элемент (key) и сдвигаем вправо все бóльшие элементы перед ним, затем вставляем key на освободившееся место. Сдвиг считаем «перемещением». Количество работы сильно зависит от исходного порядка.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long cmpCount = 0, moveCount = 0;</span><span class="l"> </span><span class="l">void insertionSort(vector&lt;int&gt;&amp; a) {</span><span class="l">    for (int i = 1; i &lt; (int)a.size(); i++) {</span><span class="l">        int key = a[i];</span><span class="l">        int j = i - 1;</span><span class="l">        while (j &gt;= 0) {</span><span class="l">            cmpCount++;</span><span class="l">            if (a[j] &gt; key) {</span><span class="l">                a[j + 1] = a[j];         // сдвиг вправо = перемещение</span><span class="l">                moveCount++;</span><span class="l">                j--;</span><span class="l">            } else</span><span class="l">                break;</span><span class="l">        }</span><span class="l">        a[j + 1] = key;</span><span class="l">    }</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[3] = {100, 1000, 5000};</span><span class="l">    const char* names[3] = {"случайный", "отсортированный", "обратный"};</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; endl;</span><span class="l">        for (int type = 0; type &lt; 3; type++) {</span><span class="l">            long long total = 0;</span><span class="l">            for (int run = 1; run &lt;= 5; run++) {</span><span class="l">                vector&lt;int&gt; a(n);</span><span class="l">                for (int i = 0; i &lt; n; i++) {</span><span class="l">                    if (type == 0) a[i] = rand() % 10000;</span><span class="l">                    if (type == 1) a[i] = i;          // уже по возрастанию</span><span class="l">                    if (type == 2) a[i] = n - i;      // по убыванию</span><span class="l">                }</span><span class="l">                cmpCount = 0;</span><span class="l">                moveCount = 0;</span><span class="l">                auto start = high_resolution_clock::now();</span><span class="l">                insertionSort(a);</span><span class="l">                auto end = high_resolution_clock::now();</span><span class="l">                total += duration_cast&lt;microseconds&gt;(end - start).count();</span><span class="l">            }</span><span class="l">            cout &lt;&lt; "  " &lt;&lt; names[type] &lt;&lt; ": " &lt;&lt; total / 5.0 &lt;&lt; " мкс, сравнений "</span><span class="l">                 &lt;&lt; cmpCount &lt;&lt; ", перемещений " &lt;&lt; moveCount &lt;&lt; endl;</span><span class="l">        }</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Отсортированный: сравн. / перем.</th><th>Случайный: сравн. / перем.</th><th>Обратный: сравн. / перем.</th></tr>
+<tr><td>100</td><td>99 / 0</td><td>≈ 2 600 / ≈ 2 500</td><td>4 950 / 4 950</td></tr>
+<tr><td>1 000</td><td>999 / 0</td><td>≈ 250 000 / ≈ 250 000</td><td>499 500 / 499 500</td></tr>
+<tr><td>5 000</td><td>4 999 / 0</td><td>≈ 6 250 000 / ≈ 6 250 000</td><td>12 497 500 / 12 497 500</td></tr></table>
+<div class="box mem"><b>Вывод:</b> сортировка вставками зависит от исходных данных. На <b>отсортированном</b> массиве это лучший случай O(n): n − 1 сравнений, 0 перемещений, время почти нулевое. На <b>обратном</b> — худший случай O(n²): n(n−1)/2 сравнений и столько же перемещений. <b>Случайный</b> массив — средний случай, примерно n²/4, то есть вдвое меньше худшего. Вставками выгодно сортировать почти упорядоченные данные.</div>
+</div></details>
+
+<details id="t3-11"><summary>3.11 Минимум и максимум: раздельно vs одновременно <span class="stars">★★★★☆</span> <span class="tag">варианты 11, 23</span></summary><div class="in">
+<p><b>Идея:</b> раздельно — два прохода по n − 1 сравнений, всего 2(n − 1). Одновременно — берём элементы <b>парами</b>: сначала сравниваем пару между собой, потом меньший сравниваем с min, больший с max. Получается 3 сравнения на 2 элемента, всего ≈ 3n/2.</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">#include &lt;algorithm&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long cmpCount = 0;</span><span class="l"> </span><span class="l">int findMin(const vector&lt;int&gt;&amp; a) {</span><span class="l">    int mn = a[0];</span><span class="l">    for (int i = 1; i &lt; (int)a.size(); i++) {</span><span class="l">        cmpCount++;</span><span class="l">        if (a[i] &lt; mn) mn = a[i];</span><span class="l">    }</span><span class="l">    return mn;</span><span class="l">}</span><span class="l"> </span><span class="l">int findMax(const vector&lt;int&gt;&amp; a) {</span><span class="l">    int mx = a[0];</span><span class="l">    for (int i = 1; i &lt; (int)a.size(); i++) {</span><span class="l">        cmpCount++;</span><span class="l">        if (a[i] &gt; mx) mx = a[i];</span><span class="l">    }</span><span class="l">    return mx;</span><span class="l">}</span><span class="l"> </span><span class="l">// одновременно: берём ПАРУ, меньший сравниваем с min, больший с max -&gt; 3 сравнения на 2 элемента</span><span class="l">void findMinMax(const vector&lt;int&gt;&amp; a, int&amp; mn, int&amp; mx) {</span><span class="l">    int n = a.size(), i;</span><span class="l">    if (n % 2 == 0) {</span><span class="l">        cmpCount++;</span><span class="l">        if (a[0] &lt; a[1]) { mn = a[0]; mx = a[1]; }</span><span class="l">        else             { mn = a[1]; mx = a[0]; }</span><span class="l">        i = 2;</span><span class="l">    } else {</span><span class="l">        mn = mx = a[0];</span><span class="l">        i = 1;</span><span class="l">    }</span><span class="l">    for (; i + 1 &lt; n; i += 2) {</span><span class="l">        int x = a[i], y = a[i + 1];</span><span class="l">        cmpCount++;</span><span class="l">        if (x &gt; y) swap(x, y);           // теперь x &lt;= y</span><span class="l">        cmpCount++;</span><span class="l">        if (x &lt; mn) mn = x;</span><span class="l">        cmpCount++;</span><span class="l">        if (y &gt; mx) mx = y;</span><span class="l">    }</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[4] = {1000, 10000, 100000, 1000000};</span><span class="l">    for (int s = 0; s &lt; 4; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        vector&lt;int&gt; a(n);</span><span class="l">        for (int i = 0; i &lt; n; i++)</span><span class="l">            a[i] = rand();</span><span class="l">        long long tSep = 0, tTog = 0, cSep = 0, cTog = 0;</span><span class="l">        int mn, mx;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            cmpCount = 0;</span><span class="l">            auto s1 = high_resolution_clock::now();</span><span class="l">            mn = findMin(a);</span><span class="l">            mx = findMax(a);</span><span class="l">            auto e1 = high_resolution_clock::now();</span><span class="l">            cSep = cmpCount;</span><span class="l">            cmpCount = 0;</span><span class="l">            auto s2 = high_resolution_clock::now();</span><span class="l">            findMinMax(a, mn, mx);</span><span class="l">            auto e2 = high_resolution_clock::now();</span><span class="l">            cTog = cmpCount;</span><span class="l">            tSep += duration_cast&lt;microseconds&gt;(e1 - s1).count();</span><span class="l">            tTog += duration_cast&lt;microseconds&gt;(e2 - s2).count();</span><span class="l">        }</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; " | раздельно " &lt;&lt; tSep / 5.0 &lt;&lt; " мкс, " &lt;&lt; cSep</span><span class="l">             &lt;&lt; " сравн. | одновременно " &lt;&lt; tTog / 5.0 &lt;&lt; " мкс, " &lt;&lt; cTog</span><span class="l">             &lt;&lt; " сравн. (min=" &lt;&lt; mn &lt;&lt; ", max=" &lt;&lt; mx &lt;&lt; ")" &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>n</th><th>Раздельно: 2(n−1)</th><th>Одновременно: 3n/2 − 2</th><th>Экономия</th></tr>
+<tr><td>1 000</td><td>1 998</td><td>1 498</td><td>25 %</td></tr>
+<tr><td>10 000</td><td>19 998</td><td>14 998</td><td>25 %</td></tr>
+<tr><td>100 000</td><td>199 998</td><td>149 998</td><td>25 %</td></tr>
+<tr><td>1 000 000</td><td>1 999 998</td><td>1 499 998</td><td>25 %</td></tr></table>
+<div class="box mem"><b>Вывод:</b> оба подхода линейные, O(n), и время растёт пропорционально n. Одновременный поиск парами делает на <b>25 % меньше сравнений</b> (1,5n против 2n) и проходит массив <b>один</b> раз вместо двух, поэтому обычно работает быстрее. На маленьких массивах разница во времени почти незаметна, на 1 000 000 элементов она видна.</div>
+</div></details>
+
+<details id="t3-12"><summary>3.12 Производительность vector и list <span class="stars">★★★☆☆</span> <span class="tag">варианты 12, 24</span></summary><div class="in">
+<p><b>Идея:</b> <code>vector</code> хранит элементы <b>подряд</b> в памяти. <code>list</code> — двусвязный список: каждый элемент — отдельный узел в своём месте памяти со ссылками на соседей. Замеряем три операции на одинаковых данных: вставку в конец, обход с суммой и поиск отсутствующего элемента (полный проход).</p>
+<pre class="code"><span class="l">#include &lt;iostream&gt;</span><span class="l">#include &lt;vector&gt;</span><span class="l">#include &lt;list&gt;</span><span class="l">#include &lt;chrono&gt;</span><span class="l">#include &lt;cstdlib&gt;</span><span class="l">#include &lt;ctime&gt;</span><span class="l">#include &lt;clocale&gt;</span><span class="l">#include &lt;algorithm&gt;</span><span class="l">using namespace std;</span><span class="l">using namespace chrono;</span><span class="l"> </span><span class="l">long long us(high_resolution_clock::time_point s, high_resolution_clock::time_point e) {</span><span class="l">    return duration_cast&lt;microseconds&gt;(e - s).count();</span><span class="l">}</span><span class="l"> </span><span class="l">int main() {</span><span class="l">    setlocale(LC_ALL, "Russian");</span><span class="l">    srand(time(0));</span><span class="l">    int sizes[3] = {10000, 50000, 100000};</span><span class="l">    for (int s = 0; s &lt; 3; s++) {</span><span class="l">        int n = sizes[s];</span><span class="l">        vector&lt;int&gt; data(n);</span><span class="l">        for (int i = 0; i &lt; n; i++)</span><span class="l">            data[i] = rand() % 100000;</span><span class="l">        int target = -1;                 // нет в контейнере -&gt; полный проход</span><span class="l">        long long vIns = 0, lIns = 0, vSum = 0, lSum = 0, vFind = 0, lFind = 0;</span><span class="l">        for (int run = 1; run &lt;= 5; run++) {</span><span class="l">            vector&lt;int&gt; v;</span><span class="l">            list&lt;int&gt; l;</span><span class="l">            auto t0 = high_resolution_clock::now();</span><span class="l">            for (int i = 0; i &lt; n; i++) v.push_back(data[i]);   // вставка в конец</span><span class="l">            auto t1 = high_resolution_clock::now();</span><span class="l">            for (int i = 0; i &lt; n; i++) l.push_back(data[i]);</span><span class="l">            auto t2 = high_resolution_clock::now();</span><span class="l">            long long sumV = 0, sumL = 0;</span><span class="l">            for (int x : v) sumV += x;                           // обход + сумма</span><span class="l">            auto t3 = high_resolution_clock::now();</span><span class="l">            for (int x : l) sumL += x;</span><span class="l">            auto t4 = high_resolution_clock::now();</span><span class="l">            bool fv = find(v.begin(), v.end(), target) != v.end(); // поиск</span><span class="l">            auto t5 = high_resolution_clock::now();</span><span class="l">            bool fl = find(l.begin(), l.end(), target) != l.end();</span><span class="l">            auto t6 = high_resolution_clock::now();</span><span class="l">            vIns += us(t0, t1); lIns += us(t1, t2);</span><span class="l">            vSum += us(t2, t3); lSum += us(t3, t4);</span><span class="l">            vFind += us(t4, t5); lFind += us(t5, t6);</span><span class="l">            if (sumV != sumL || fv != fl) cout &lt;&lt; "ошибка!" &lt;&lt; endl;</span><span class="l">        }</span><span class="l">        cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; endl;</span><span class="l">        cout &lt;&lt; "  вставка: vector " &lt;&lt; vIns / 5.0 &lt;&lt; " мкс, list " &lt;&lt; lIns / 5.0 &lt;&lt; " мкс" &lt;&lt; endl;</span><span class="l">        cout &lt;&lt; "  обход:   vector " &lt;&lt; vSum / 5.0 &lt;&lt; " мкс, list " &lt;&lt; lSum / 5.0 &lt;&lt; " мкс" &lt;&lt; endl;</span><span class="l">        cout &lt;&lt; "  поиск:   vector " &lt;&lt; vFind / 5.0 &lt;&lt; " мкс, list " &lt;&lt; lFind / 5.0 &lt;&lt; " мкс" &lt;&lt; endl;</span><span class="l">    }</span><span class="l">    return 0;</span><span class="l">}</span></pre>
+<table><tr><th>Операция</th><th>vector</th><th>list</th><th>Кто быстрее и почему</th></tr>
+<tr><td>Вставка в конец (push_back)</td><td>O(1) в среднем</td><td>O(1)</td><td>vector, потому что list выделяет память под каждый узел</td></tr>
+<tr><td>Обход и сумма</td><td>O(n)</td><td>O(n)</td><td>vector в разы быстрее: данные подряд, кэш процессора работает эффективно</td></tr>
+<tr><td>Поиск элемента</td><td>O(n)</td><td>O(n)</td><td>vector, по той же причине</td></tr></table>
+<div class="box mem"><b>Вывод:</b> для всех трёх операций время растёт линейно с n (10 000 → 50 000 → 100 000), но <b>vector быстрее list</b>, обычно в несколько раз. Причина — непрерывное размещение в памяти и меньше выделений памяти. У list есть своё преимущество: вставка и удаление в <b>середине</b> за O(1) без сдвига элементов. Поэтому vector — выбор по умолчанию, а list нужен там, где часто вставляют в середину.</div>
+</div></details>
+
+<h2 id="qa">Главные вопросы: коротко и правильно</h2>
+<p>Это контрольные вопросы из практических и то, что спрашивают при защите заданий. Ответ на каждый — 1–2 предложения, их и запоминай.</p>
+
+<h3>По заданию 1 (Холстед, стилистика)</h3>
+<dl class="qa">
+<dt>Что такое метрика?</dt><dd>Мера количественной оценки качества ПО по заданному критерию. Состоит из оценочных элементов — измеримых характеристик с числовым значением.</dd>
+<dt>Характеристика качества и критерий качества?</dt><dd>Характеристика — свойство программы, по которому оценивают качество (надёжность, понятность, эффективность). Критерий — признак или показатель, по которому сравнивают программы. Критерии бывают <b>функциональные</b> (зависят от предметной области) и <b>конструктивные</b> (общие для всех программ).</dd>
+<dt>К какой группе относится метрика Холстеда?</dt><dd>К метрикам <b>сложности</b>, подгруппе <b>метрик размера программ</b>: она считается по исходному тексту через операторы и операнды. Её продолжение (N', L, L', I) относится к метрикам <b>стилистики и понятности</b>.</dd>
+<dt>Какие измеряемые характеристики лежат в основе Холстеда?</dt><dd>Четыре: n1 (уникальные операторы), n2 (уникальные операнды), N1 (всего операторов), N2 (всего операндов).</dd>
+<dt>Что такое оператор и операнд?</dt><dd>Оператор — знак операции, разделитель, ключевое слово, имя функции (<code>+ = ; ( if main</code>). Операнд — переменная или константа (<code>x, 999, -25, number1</code>).</dd>
+<dt>Что показывают V, D, E?</dt><dd>V — объём программы в битах (сколько информации в тексте). D — сложность или трудность понимания (как часто повторяются операнды). E = D·V — умственные усилия программиста на написание.</dd>
+<dt>Какие метрики относятся к стилистике и понятности?</dt><dd>Уровень комментированности F, метрики Холстеда (N', L, L', I) и метрика изменения длины программной документации.</dd>
+<dt>Уровень комментированности?</dt><dd>F = Nком / Nстр, норма F ≥ 0,1 (1 комментарий на 10 строк). Код делят на равные части, потому что комментарии распределены неравномерно.</dd>
+<dt>В чём суть метрики корректности по Холстеду?</dt><dd>У стилистически правильной программы реальная длина N отличается от теоретической N' = n1·log₂n1 + n2·log₂n2 не больше чем на 10 %. Если больше — в программе есть несовершенства: лишние операции, повторяющиеся выражения, разные имена одной переменной.</dd>
+<dt>Что такое уровень качества программирования?</dt><dd>L = V*/V (в практической V'/V) — во сколько раз реальный объём больше теоретически минимального. У идеальной программы L = 1, у реальной обычно меньше 1.</dd>
+<dt>Аппроксимирующая формула уровня программы?</dt><dd>L' = 2·n2 / (n1·N2) — считается только по параметрам реальной программы.</dd>
+<dt>Что такое I?</dt><dd>I = L'·V — интеллектуальное содержание (информативность) алгоритма, не зависит от языка; I ≈ V*.</dd>
+</dl>
+
+<h3>По заданию 2 (Чепин)</h3>
+<dl class="qa">
+<dt>Что оценивает метрика Чепина?</dt><dd>Информационную прочность (сложность понимания) модуля по тому, как используются переменные из списка ввода-вывода. Это метрика <b>сложности потока данных</b>.</dd>
+<dt>Формула и группы?</dt><dd>Q = P + 2M + 3C + 0,5T. P — вводимые, M — модифицируемые, C — управляющие, T — паразитные (не используются).</dd>
+<dt>Почему у C самый большой вес (3)?</dt><dd>Управляющие переменные напрямую влияют на поток управления программы, поэтому сильнее всего её усложняют.</dd>
+<dt>Почему у T вес не 0, хотя они не используются?</dt><dd>Сами паразитные переменные не усложняют поток данных, но мешают понять программу.</dd>
+<dt>Может ли переменная быть в двух группах?</dt><dd>Да. Каждую переменную учитывают в каждой функции, которую она выполняет (например, массив ввели — это P, потом изменили — это M).</dd>
+<dt>Какие ещё метрики потока данных есть?</dt><dd>Метрика спена (число утверждений между первым и последним появлением идентификатора; если идентификатор встретился n раз, спен равен n − 1) и метрика обращения к глобальным переменным (R = Aup/Pup — доля фактических обращений от возможных).</dd>
+</dl>
+
+<h3>По заданию 3 (измерения на C++)</h3>
+<dl class="qa">
+<dt>Что понимается под измерением характеристик кода?</dt><dd>Получение числовых значений его свойств при выполнении: времени работы, расхода памяти, числа операций, и того, как они меняются с размером данных.</dd>
+<dt>Какие характеристики можно измерять?</dt><dd>Время выполнения, количество операций (сравнения, присваивания), использование памяти, масштабируемость (рост при увеличении данных).</dd>
+<dt>Для чего библиотека chrono?</dt><dd>Для точного замера времени: <code>high_resolution_clock::now()</code> до и после, разница переводится в мкс или нс через <code>duration_cast</code>.</dd>
+<dt>Чем фактическое время отличается от теоретической сложности?</dt><dd>Сложность (O(n), O(n²)) показывает, как растёт время, и не зависит от компьютера. Фактическое время — конкретные микросекунды, они зависят от процессора, компилятора, нагрузки ОС.</dd>
+<dt>Зачем несколько измерений?</dt><dd>Каждый замер искажён случайными факторами (фоновые процессы, кэш). Среднее из 5+ замеров точнее.</dd>
+<dt>Как считается среднее?</dt><dd>Сумма всех замеров делённая на их количество: (t₁ + … + t₅) / 5.</dd>
+<dt>Что влияет на результат?</dt><dd>Мощность процессора, режим сборки (Debug или Release), оптимизация компилятора, фоновые процессы, кэш, исходные данные (отсортированы или нет).</dd>
+<dt>Как размер данных влияет на время?</dt><dd>Зависит от сложности: O(n) — растёт пропорционально, O(n²) — квадратично (n×10 → время ×100), O(log n) — почти не растёт.</dd>
+<dt>Что такое количество операций алгоритма?</dt><dd>Число базовых действий (сравнений, обменов, сложений), которые делает алгоритм. Оно не зависит от компьютера, поэтому удобно для сравнения алгоритмов.</dd>
+<dt>Почему два алгоритма для одной задачи работают разное время?</dt><dd>У них разная сложность и разное число операций (пузырёк и выбор: сравнений одинаково, обменов разное число). Влияют и накладные расходы, например на вызовы функций при рекурсии.</dd>
+</dl>
+
+<h2 id="lect">Конспект лекций, которые нужны для билетов</h2>
+<div class="box">Какие лекции к чему относятся: <b>Лекция 3</b> → задания 1 и 2 (это главная лекция); <b>Лекция 1 (и 5.1, её часть)</b> и <b>Лекция 4</b> → задание 3; <b>Лекция 2</b> → корректность, пригодится для устных вопросов; <b>Лекция 6</b> в билетах не используется.</div>
+
+<details open><summary>Лекция 3. Метрики. Метрики сложности. Метрики стилистики (главная!)</summary><div class="in">
+<ol>
+<li><b>Метрика</b> — мера количественной оценки качества ПО по критерию. Состоит из оценочных элементов (измеримых характеристик). Измерять можно на уровне <i>критериев</i> (сравниваем программы целиком, но оценки субъективны) или на уровне <i>отдельных характеристик</i> (объективно, но общий вывод субъективен).</li>
+<li><b>Направления применения метрик:</b> оценка топологической и информационной сложности, надёжности (прогноз отказов), производительности, уровня языковых средств, трудности понимания текста (для сопровождения), производительности труда программистов (сроки и планирование).</li>
+<li><b>Метрики сложности — 3 группы:</b>
+  <ul>
+  <li><b>размера</b> — количество строк или операторов (самые простые, номинальная шкала) и <b>метрика Холстеда</b>: n1, n2, N1, N2 → n, N, V = N·log₂n; n* и V* = n*·log₂n* — теоретический словарь и потенциальный объём;</li>
+  <li><b>потока управления</b> — граф программы G = (V, E): метрика Маккейба (цикломатическое число <span class="f">Z = e − v + 2p</span>, где e — дуги, v — вершины, p — компоненты связности; характеризует трудоёмкость тестирования), метрика Джилба (CL — число операторов условия, cl = CL / общее число операторов), метрика Майерса, метрика точек пересечения, метрика граничных значений;</li>
+  <li><b>потока данных</b> — обращения к глобальным переменным (<span class="f">Rup = Aup/Pup</span>; пример: 3 переменные × 3 подпрограммы → Pup = 9, Aup = 3, R = 1/3), <b>спен</b> (идентификатор встретился n раз → спен n − 1; большой спен усложняет тестирование), <b>метрика Чепина</b> (Q = P + 2M + 3C + 0,5T).</li>
+  </ul></li>
+<li><b>Метрики стилистики и понятности:</b> уровень комментированности <span class="f">F = Nком/Nстр ≥ 0,1</span>; метрики Холстеда: N^ = n1·log₂n1 + n2·log₂n2 (если отклонение от N больше 10 %, есть стилистические ошибки), L = V*/V (идеал 1), L^ = 2n2/(n1·N2), I = L^·V (≈ V*, информативность); метрика изменения длины документации (чем меньше правок документов, тем чётче поставлена задача).</li>
+</ol>
+</div></details>
+
+<details><summary>Лекция 1 (+5.1). Измерительные методы оценки программ</summary><div class="in">
+<ol>
+<li><b>Когда применяют измерения:</b> чтобы найти дефекты производительности (по потреблению ресурсов); чтобы получить параметры для имитационных или аналитических моделей; чтобы проверить адекватность моделей.</li>
+<li><b>Условия:</b> есть готовая программа, есть реальная вычислительная система (не модель), есть средства измерений, приняты меры против искажений от самих измерений.</li>
+<li><b>Схема измерений:</b> тестовая рабочая нагрузка → программа и система → средства измерения → накопление (архив) → обработка → отображение результатов.</li>
+<li><b>Этапы:</b> выбор рабочей нагрузки → выбор (разработка) средств регистрации → выбор алгоритмов расчёта характеристик.</li>
+<li><b>Способы регистрации:</b> <b>трассирующий</b> (фиксируем параметры в момент события; замеров мало, но сильная зависимость от нагрузки) и <b>выборочный</b> (замеры через равные Δt; замеров на 1–2 порядка больше, но способ проще, не нужно ловить события).</li>
+<li><b>Измерительные мониторы</b> — средства регистрации параметров программ. <b>Требования:</b> минимальные искажения (временные и пространственные), точность, разрешающая способность, независимость от программы, низкая стоимость, простота.</li>
+<li><b>4 типа получаемых характеристик:</b> трассировочные записи {rᵢ; tⱼ} (самые полные, хронология); динамический профиль (частотный — сколько раз, временной — сколько времени; показывает узкие места, но без хронологии); коэффициент загрузки (утилизация) <span class="f">Kз = Tисп / Tобщ</span>; полные характеристики — динамические смеси команд/программ (меньше зависят от конкретной программы).</li>
+<li><b>Классификация мониторов:</b> аппаратные, гибридные, программные; каждые бывают встроенные и автономные (дальше универсальные или специализированные, с фиксированной или изменяемой программой измерений).</li>
+<li><b>ПИМ</b> (программные измерительные мониторы) — команды или программы только для измерений, работают на той же ЭВМ. Встроенные в ОС — журналы событий, консоль MMC, «Монитор ресурсов» (ЦП, память, диск, сеть). Сам ПИМ вносит искажения.</li>
+<li><b>Профилировщики</b> показывают, на что уходит время, сколько раз выполняется строка, кто и сколько раз вызывает функцию. В Visual Studio: Отладка → Окна → Показать средства диагностики (Alt+F2 — профилировщик); вкладки «Использование ЦП» (какие функции дольше всего работают, окно «Вызывающий/вызываемый») и «Использование памяти» (моментальные снимки кучи, поиск утечек).</li>
+<li><b>Корректность</b> (3-я часть лекции) — см. лекцию 2 ниже. Добавлено: <b>верификация</b> (ГОСТ Р ИСО 25010) — подтверждение, что требования выполнены, то есть проверка программы <i>против спецификации</i>; <b>валидация</b> — проверка, что программа делает то, что <i>нужно заказчику</i>. Эталоны: формализованные правила, спецификации, тесты. Способы получить эталонные тесты: аналитические выражения, моделирование на ЭВМ, результаты прошлых версий.</li>
+</ol>
+</div></details>
+
+<details><summary>Лекция 4. Исследование кода на ошибки, отладка, измерительные мониторы</summary><div class="in">
+<ol>
+<li><b>Ревьюирование кода</b> — исследование кода специальными средствами, чтобы найти ошибки и отклонения от алгоритма. <b>Отладка (debugging)</b> — поиск (локализация), анализ и устранение ошибок, найденных при тестировании.</li>
+<li><b>3 вида ошибок:</b> синтаксические (нарушен синтаксис языка), семантические (неправильное использование операторов), логические (не выполнена спецификация).</li>
+<li><b>Две технологии отладки:</b> отладчики (пошаговое выполнение, точки останова) и журналирование (вывод состояния в лог-файл).</li>
+<li><b>Цикл разработки:</b> программирование → тестирование (факт ошибки) → воспроизведение (условия) → отладка (причина).</li>
+<li><b>Инструменты:</b> отладчик, профилировщик (время участков кода), анализ покрытия (неисполняемый код), API-логгеры, дизассемблеры, снифферы, системные логи.</li>
+<li><b>Что снижает потребность в отладке:</b> контрактное программирование, модульное тестирование, статический анализ, культура кода (паттерны, именование), проверенные библиотеки.</li>
+<li><b>Безопасность:</b> статический анализ (поиск опасных шаблонов по базе правил), фаззинг (подача случайных или некорректных данных), обратная инженерия.</li>
+<li><b>Мониторы:</b> АИМ (аппаратные) — плюсы: малые искажения, высокое разрешение, параллельные замеры; минусы: дорого, негибко, трудно ловить программные события. ГИМ (гибридные) — события фиксируются программно, параметры аппаратно. ПИМ (программные) — минусы: нет автоматического анализа протоколов, низкая точность привязки ресурса к заданию, мало детализации. Активация замеров: ловушки (прерывания), трассировка (после каждого оператора, дорого), сэмплирование по таймеру. Буферов минимум 2, приоритет монитора низкий.</li>
+<li><b>Типы измеряемых характеристик</b> — те же 4, что в лекции 1: полные характеристики (время, память), утилизация, профили, трассировочная запись.</li>
+</ol>
+</div></details>
+
+<details><summary>Лекция 2. Корректность программных средств</summary><div class="in">
+<ol>
+<li><b>Корректность</b> — соответствие проверяемого объекта эталонному объекту или набору формализованных характеристик и правил.</li>
+<li><b>Виды:</b> корректность <i>текстов программ</i> (соответствие правилам языка: синтаксическая и семантическая); <i>модулей</i> — конструктивная (структурное программирование, оформление) и функциональная (правильная обработка данных); <i>данных</i> — конструктивная (структура) и функциональная (содержание); <i>комплексов программ</i> — функциональная: детерминированная (однозначное соответствие эталону), стохастическая (соответствие распределений), динамическая (во времени, для систем реального времени).</li>
+<li><b>Методы контроля:</b> синтаксический контроль (соответствие синтаксису языка), семантический (правильное взаимодействие конструкций), формализованный структурный контроль (статическая проверка структуры по эталонным правилам), <b>верификация</b> (доказательство соответствия программы формальной спецификации).</li>
+</ol>
+</div></details>
+
+<details><summary>Лекция 6. Защита программ от исследования (в билетах не встречается)</summary><div class="in">
+<p>Инструменты исследования — дизассемблеры (IDA Pro, Ghidra) и отладчики (OllyDbg, WinDbg). Защита от дизассемблирования — шифрование кода (динамическое, многопроходное, с архивированием, самоизменяющийся код). Защита от отладки — обнаружение точек останова (изменение кода) и трассировки (флаг TF, прерывание int 1); аппаратные точки останова (8 отладочных регистров, 4 точки) код не меняют. Реверс-инжиниринг: дизассемблирование, декомпиляция, дебаггинг, статический анализ (CodeQL, SonarQube), динамический анализ (Wireshark, профайлеры), виртуализация. Вредоносный код: вирусы, черви, трояны, XSS, бэкдоры; защита — фаервол, осторожность со ссылками и вложениями, работа без прав администратора.</p>
+</div></details>
+
+<div class="box mem" style="margin-top:28px"><b>План на вечер (≈ 2–3 часа):</b>
+<ol>
+<li>Выучи <a href="#formulas">шпаргалку формул</a> (15 мин).</li>
+<li>Разбери задачу 1.1 Холстеда целиком — как считать таблицу операторов и операндов. Остальные две по тому же принципу (40 мин).</li>
+<li>Пробеги все 13 задач Чепина: главное — идея (одна строка) и таблица P/M/C. Особенно спираль, диагонали, кинотеатр (40 мин).</li>
+<li>По C++ запомни общий шаблон замера и для каждой задачи — числа сравнений и вывод (30 мин).</li>
+<li>Прочитай <a href="#qa">вопросы</a> вслух (15 мин).</li>
+</ol>Удачи на экзамене!</div>
+
+</main>
+</body>
+</html>
